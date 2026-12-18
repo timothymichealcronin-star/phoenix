@@ -1869,6 +1869,35 @@
         .gcat:hover { border-color: rgba(167, 139, 250, 0.5); color: #fff; }
         .gcat.on { background: #a78bfa; border-color: #a78bfa; color: #fff; }
 
+        .game-card { position: relative; }
+        .fav-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.15s;
+        }
+        .fav-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.55);
+            stroke-width: 2;
+            transition: all 0.15s;
+        }
+        .fav-btn:hover { background: rgba(0, 0, 0, 0.7); border-color: rgba(255, 255, 255, 0.4); }
+        .fav-btn.on { background: rgba(244, 63, 94, 0.28); border-color: #f43f5e; }
+        .fav-btn.on svg { fill: #f43f5e; stroke: #f43f5e; }
+
         .games-search-bar {
             flex: 1;
             display: flex;
@@ -5113,6 +5142,7 @@
         </div>
         <div class="games-cat-bar" id="gamesCatBar">
             <button class="gcat on" data-cat="all" type="button">All</button>
+            <button class="gcat" data-cat="fav" type="button">Favorites</button>
             <button class="gcat" data-cat="action" type="button">Action</button>
             <button class="gcat" data-cat="racing" type="button">Racing</button>
             <button class="gcat" data-cat="sports" type="button">Sports</button>
