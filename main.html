@@ -1845,6 +1845,30 @@
             color: #fff;
         }
 
+        .games-cat-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px clamp(12px, 2vw, 20px) 2px;
+            scrollbar-width: none;
+            flex: 0 0 auto;
+        }
+        .games-cat-bar::-webkit-scrollbar { display: none; }
+        .gcat {
+            flex: 0 0 auto;
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.65);
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .gcat:hover { border-color: rgba(167, 139, 250, 0.5); color: #fff; }
+        .gcat.on { background: #a78bfa; border-color: #a78bfa; color: #fff; }
+
         .games-search-bar {
             flex: 1;
             display: flex;
@@ -5086,6 +5110,16 @@
             <button class="screen-minimize-btn" onclick="closeGames()">
                 <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
             </button>
+        </div>
+        <div class="games-cat-bar" id="gamesCatBar">
+            <button class="gcat on" data-cat="all" type="button">All</button>
+            <button class="gcat" data-cat="action" type="button">Action</button>
+            <button class="gcat" data-cat="racing" type="button">Racing</button>
+            <button class="gcat" data-cat="sports" type="button">Sports</button>
+            <button class="gcat" data-cat="shooter" type="button">Shooter</button>
+            <button class="gcat" data-cat="puzzle" type="button">Puzzle</button>
+            <button class="gcat" data-cat="horror" type="button">Horror</button>
+            <button class="gcat" data-cat="other" type="button">Other</button>
         </div>
         <div class="games-grid-wrap" id="gamesGridWrap">
             <div class="games-grid-sizer" id="gamesGridSizer">
