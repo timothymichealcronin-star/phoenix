@@ -1666,6 +1666,185 @@
             transform: translateY(0);
         }
 
+        .bg-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            background: #09090f;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bg-screen.open {
+            transform: translateY(0);
+        }
+
+        .bg-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-anchor: none;
+            scrollbar-width: thin;
+            scrollbar-color: #1a1a28 transparent;
+        }
+
+        .bg-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .bg-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(18px, 3vw, 34px) clamp(20px, 4vw, 44px) 80px;
+        }
+
+        .bg-sec {
+            margin-bottom: clamp(24px, 4vw, 40px);
+        }
+
+        .bg-sec-h {
+            margin: 0 0 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .bg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(210px, 24vw, 300px), 1fr));
+            gap: clamp(12px, 1.6vw, 18px);
+        }
+
+        .bg-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0c0c14;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .bg-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-dim, rgba(167, 139, 250, 0.6));
+        }
+
+        .bg-card:active {
+            transform: scale(0.98);
+        }
+
+        .bg-card.on {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 1px #a78bfa, 0 12px 34px rgba(167, 139, 250, 0.28);
+        }
+
+        .bg-card-img {
+            position: relative;
+            height: clamp(120px, 15vw, 170px);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 45%, rgba(0, 0, 0, 0.62));
+        }
+
+        .bg-card-name {
+            position: absolute;
+            left: 12px;
+            bottom: 10px;
+            z-index: 1;
+            color: #fff;
+            font-size: clamp(13px, 1.4vw, 15px);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .bg-card-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #a78bfa;
+            color: #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-card-check svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .bg-card.on .bg-card-check {
+            display: flex;
+        }
+
+        .bg-themes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .bg-theme {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.65);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+
+        .bg-theme:hover {
+            border-color: var(--accent-dim, rgba(167, 139, 250, 0.6));
+            color: #fff;
+        }
+
+        .bg-theme.on {
+            background: #a78bfa;
+            border-color: #a78bfa;
+            color: #fff;
+        }
+
+        .bg-custom {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.7);
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .bg-custom:hover {
+            border-color: #a78bfa;
+            color: #fff;
+        }
+
         .games-search-bar {
             flex: 1;
             display: flex;
@@ -4272,7 +4451,8 @@
         .movies-screen,
         .effects-screen,
         .cheats-screen,
-        .ai-screen {
+        .ai-screen,
+        .bg-screen {
             transform: none;
             transform-origin: 0 0;
             transition: none;
@@ -4284,11 +4464,13 @@
         .effects-screen.open,
         .cheats-screen.open,
         .ai-screen.open,
+        .bg-screen.open,
         .games-screen.opm-genie,
         .movies-screen.opm-genie,
         .effects-screen.opm-genie,
         .cheats-screen.opm-genie,
-        .ai-screen.opm-genie {
+        .ai-screen.opm-genie,
+        .bg-screen.opm-genie {
             visibility: visible;
         }
 
@@ -4297,6 +4479,7 @@
         .effects-screen::after,
         .cheats-screen::after,
         .ai-screen::after,
+        .bg-screen::after,
         .settings-inner::after {
             content: '';
             position: absolute;
@@ -5228,6 +5411,33 @@
         </div>
     </div>
 
+    <div class="bg-screen" id="bgScreen">
+        <div class="screen-header">
+            <div class="screen-header-left" onclick="closeBackgrounds()" style="cursor:default">
+                <span class="screen-header-title" role="img"><img class="hdr-logo" src="phoenix.png" style="height:1em;width:auto;vertical-align:-0.15em"></span>
+                <span class="screen-header-sub">backgrounds</span>
+            </div>
+            <button class="screen-minimize-btn" onclick="closeBackgrounds()">
+                <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+        <div class="bg-scroll" id="bgScroll">
+            <div class="bg-wrap">
+                <div class="bg-sec">
+                    <h2 class="bg-sec-h">Theme</h2>
+                    <div class="bg-themes" id="bgThemes"></div>
+                </div>
+                <div class="bg-sec">
+                    <h2 class="bg-sec-h">Background</h2>
+                    <div class="bg-grid" id="bgGrid"></div>
+                </div>
+                <div class="bg-sec">
+                    <button class="bg-custom" id="bgCustomBtn" type="button">+ Custom image URL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <nav class="bottom-nav" id="bottomNav">
         <div class="nav-stats">
             <span class="nav-stat">Made by Jacob</span>
@@ -5278,6 +5488,14 @@
                 </svg>
                 AI
             </button>
+            <button class="nav-item" id="navBackgrounds" onclick="openBackgrounds()">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                </svg>
+                Backgrounds
+            </button>
             <button class="nav-item" id="navSettings" onclick="toggleSettings()">
                 <svg viewBox="0 0 24 24">
                     <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
@@ -5299,7 +5517,8 @@
 .movies-screen:not(.open):not(.opm-genie),
 .effects-screen:not(.open):not(.opm-genie),
 .cheats-screen:not(.open):not(.opm-genie),
-.ai-screen:not(.open):not(.opm-genie) { visibility: hidden; }
+.ai-screen:not(.open):not(.opm-genie),
+.bg-screen:not(.open):not(.opm-genie) { visibility: hidden; }
 
 .panel:not(.open) { visibility: hidden; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s; }
 .game-player:not(.open) { visibility: hidden; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s; }
