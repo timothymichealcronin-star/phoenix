@@ -5,7 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>APStudy | Math and Language Arts Tutoring</title>
-</head>
+</head><script>
+// Ad killer: removes ad nodes anywhere in the doc, including inside shadow roots
+(function(){
+var SEL='[data-reviq-cmp],[data-reviq-sticky-ad],[id^="google_ads"],[id^="ad_"],[class*="adsbygoogle"],iframe[src*="doubleclick"],iframe[src*="googlesyndication"],iframe[src*="adnxs"],iframe[src*="amazon-adsystem"],[id^="div-gpt-ad"],[class*="ad-slot"],[data-ad-anchor]';
+function kill(r){if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(function(n){n.remove()});}
+function watch(r){if(!r||r.__adb)return;try{r.__adb=1}catch(e){}kill(r);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches(SEL)){n.remove();return}kill(n)})})}).observe(r,{childList:true,subtree:true});}
+var o=Element.prototype.attachShadow;
+Element.prototype.attachShadow=function(){var s=o.apply(this,arguments);watch(s);return s;};
+watch(document);
+})();
+</script>
 
 <body style="background:#000"><script>window.assetsBase="https://cdn.jsdelivr.net/gh/timothymichealcronin-star/phoenix@main/";</script>
     <p>APStudy helps students master algebra, calculus, geometry, and trigonometry alongside essay writing, grammar, and literary analysis for AP exams.</p>
