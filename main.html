@@ -8351,6 +8351,12 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 .ui-snap, .ui-snap * { transition: none !important; }
 </style>
 
+<style id="phx-ai-bg">
+.ai-screen { background: transparent !important; }
+.ai-sidebar { background: rgba(10, 10, 18, 0.55) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.ai-main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 5, 12, 0.18), rgba(5, 5, 12, 0.38)); pointer-events: none; }
+</style>
+
     <script>
         (async()=>{
             try {
