@@ -159,6 +159,23 @@
             color: #fff;
         }
 
+        .home-emblem {
+            position: absolute;
+            top: clamp(10px, 2.5vmin, 22px);
+            right: clamp(14px, 3vw, 28px);
+            width: clamp(38px, 5.5vmin, 58px);
+            height: auto;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.45));
+            animation: emblemFloat 5s ease-in-out infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+        @keyframes emblemFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
         .home-note {
             order: 1;
             max-width: min(460px, 100%);
@@ -4674,6 +4691,7 @@
         <div class="ptab-views" id="tabViews">
             <iframe id="frame" src="about:blank"></iframe>
             <div class="content" id="homePage">
+                <img class="home-emblem" src="phoenix.png" alt="" />
                 <div class="wordmark"><img src="phoenix.png" alt="Phoenix" style="height:clamp(90px,15vmin,160px);width:auto;user-select:none;pointer-events:none"></div>
                 <div class="tagline" id="tagline"></div>
                 <div class="search-wrap" id="searchWrap">
