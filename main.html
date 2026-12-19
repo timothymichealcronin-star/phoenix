@@ -5479,6 +5479,9 @@
 .music-screen.opm-genie{visibility:visible}
 .music-screen:not(.open):not(.opm-genie){visibility:hidden}
 .music-chips{display:flex;gap:8px;padding:12px clamp(20px,4vw,44px) 0;flex-shrink:0}
+        .music-artists{padding-top:0;flex-wrap:wrap}
+.music-artist{background:rgba(139,124,246,.12);border:1px solid rgba(139,124,246,.3);color:#c9bfff}
+.music-artist:hover{background:rgba(139,124,246,.22)}
 .music-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);border-radius:999px;padding:7px 16px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
 .music-chip:hover{color:#fff}
 .music-chip.on{background:#8b7cf6;border-color:#8b7cf6;color:#fff}
@@ -5533,6 +5536,14 @@
         <div class="music-chips" id="musicChips">
             <button class="music-chip on" data-mv="trending" type="button">Trending</button>
             <button class="music-chip" data-mv="liked" type="button">Liked</button>
+        </div>
+        <div class="music-chips music-artists" id="musicArtists">
+            <button class="music-chip music-artist" type="button" data-artist="SZA">SZA</button>
+            <button class="music-chip music-artist" type="button" data-artist="Kendrick Lamar">Kendrick Lamar</button>
+            <button class="music-chip music-artist" type="button" data-artist="Drake">Drake</button>
+            <button class="music-chip music-artist" type="button" data-artist="Eminem">Eminem</button>
+            <button class="music-chip music-artist" type="button" data-artist="Mariah Carey">Mariah Carey</button>
+            <button class="music-chip music-artist" type="button" data-artist="Malcolm Todd">Malcolm Todd</button>
         </div>
         <div class="music-scroll" id="musicScroll">
             <div class="music-wrap" id="musicWrap">
