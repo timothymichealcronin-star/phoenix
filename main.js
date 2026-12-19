@@ -54,8 +54,24 @@ if(title&&dur)out.push({id:v.videoId,title,artist,dur,plays:0,cover:imgProxy("ht
 walk(v)}};
 walk(d&&d.contents);return out.slice(0,25)}
 async function _muYtSearch(q){const r=await _muYtApi("search",{context:{client:{clientName:"ANDROID",clientVersion:"20.10.38",androidSdkVersion:30}},query:q});return _muYtParse(r&&r.d)}
-const _muYtPick=d=>{const af=((d&&d.streamingData&&d.streamingData.adaptiveFormats)||[]).filter(f=>f.url&&/^audio/.test(f.mimeType||""));af.sort((a,b)=>(b.bitrate||0)-(a.bitrate||0));return af[0]&&af[0].url||""};
-async function _muYtStream(id,fp){const body={context:{client:{clientName:"ANDROID",clientVersion:"20.10.38",androidSdkVersion:30}},videoId:id};let r=fp?await _muYtApi("player",body,1):await _muYtApi("player",body),u=_muYtPick(r&&r.d);if(!u&&!fp){r=await _muYtApi("player",body,1);u=_muYtPick(r&&r.d)}return u?(r&&r.proxy?sjEncode(u):u):""}
+const _muYtPick=d=>{const af=((d&&d.streamingData&&d.streamingData.adaptiveFormats)||[]).filter(f=>f.url&&/^audio/.test(f.mimeType||""));af.sort((a,b)=>(b.bitrate||0)-(a.bitrate||0));return af[0]||null};
+async function _muYtStream(id,fp){const body={context:{client:{clientName:"ANDROID",clientVersion:"20.10.38",androidSdkVersion:30}},videoId:id};let r=fp?await _muYtApi("player",body,1):await _muYtApi("player",body),f=_muYtPick(r&&r.d);if(!f&&!fp){r=await _muYtApi("player",body,1);f=_muYtPick(r&&r.d)}return f?{u:r&&r.proxy?sjEncode(f.url):f.url,mime:f.mimeType||""}:{u:"",mime:""}}
+async function _muDl(u,mime){const CH=9e5,MAX=8e7;
+try{const parts=[];let next=0,done=false;
+const w=async()=>{while(!done){const i=next++;if(i*CH>=MAX){done=true;break}
+const s=i*CH;
+try{const r=await fetch(u,{headers:{Range:"bytes="+s+"-"+(s+CH-1)}});
+if(r.status!==200&&r.status!==206){done=true;break}
+const b=await r.arrayBuffer();
+if(!b.byteLength){done=true;break}
+parts[i]=b;
+if(r.status===200||b.byteLength<CH)done=true;
+}catch(e){done=true;break}}};
+await Promise.all([w(),w(),w(),w(),w(),w()]);
+let n=0,total=0;while(n<parts.length&&parts[n]){total+=parts[n].byteLength;n++}
+if(!n)return"";
+const all=new Uint8Array(total);let o=0;for(let i=0;i<n;i++){all.set(new Uint8Array(parts[i]),o);o+=parts[i].byteLength}
+return URL.createObjectURL(new Blob([all],{type:mime||"audio/webm"}))}catch(e){return""}}
 async function _muLoad(){const seq=++_muSeq,el=_muEl("musicList");if(!el)return;el.innerHTML='<div class="music-empty">loading…</div>';
 if(_muView==="liked"){_muList=_muLikes().filter(t=>t.stream||t.yt);_muRender();return}
 if("search"===_muView){const[a,y]=await Promise.all([_muGet("/tracks/search?query="+encodeURIComponent(_muQuery)+"&limit=30"),_muYtSearch(_muQuery)]);if(seq!==_muSeq)return;_muList=[...y,...((a&&a.data)||[]).map(_muMap).filter(t=>t.stream&&t.id)].slice(0,50);_muRender();return}
@@ -72,8 +88,12 @@ if(pi)pi.setAttribute("d",a&&!a.paused?"M6 5h4v14H6zM14 5h4v14h-4z":"M8 5v14l11-
 _muEl("musicList")?.querySelectorAll(".music-row").forEach(r=>r.classList.toggle("playing",!!(t&&+r.dataset.i===_muIdx)))}
 function _muPlay(i){const t=_muList[i];if(!t||(!t.stream&&!t.yt))return;_muIdx=i;_muCur=t;_muUI();
 const a=_muAudio||(_muAudio=new Audio());
-const go=u=>{a.src=u;t.stream=u;if(t.yt&&!t._perr){t._perr=1;a.addEventListener("error",()=>{if(_muCur===t)_muYtStream(t.id,1).then(u2=>{if(u2&&_muCur===t){t.stream="";go(u2)}})},{once:true})}a.play().catch(()=>{});_muUI()};
-if(t.stream)go(t.stream);else _muYtStream(t.id).then(u=>{if(u&&_muCur===t)go(u)})}
+const go=(u,mime)=>{t.stream=u;if(mime)t._mime=mime;
+if(t.yt&&!t._perr){t._perr=1;a.addEventListener("error",()=>{if(_muCur===t)_muYtStream(t.id,1).then(s2=>{if(s2&&s2.u&&_muCur===t){t.stream="";go(s2.u,s2.mime)}})},{once:true})}
+if(u.indexOf("/~/")>=0){_muDl(u,t._mime).then(b=>{if(b&&_muCur===t){if(a._muBlob)try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=b;a.src=b;a.play().catch(()=>{});_muUI()}})}
+else{if(a._muBlob){try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=null}a.src=u;a.play().catch(()=>{})}
+_muUI()};
+if(t.stream)go(t.stream,t._mime);else _muYtStream(t.id).then(s=>{if(s&&s.u&&_muCur===t)go(s.u,s.mime)})}
 function _muNext(d){if(!_muList.length)return;const n=_muList.length;_muPlay(((_muIdx<0?0:_muIdx)+d+n)%n)}
 function _muToggle(){const a=_muAudio;if(!a||!a.src)return;a.paused?a.play().catch(()=>{}):a.pause();_muUI()}
 function _muInit(){if(_muInitDone)return;_muInitDone=!0;
