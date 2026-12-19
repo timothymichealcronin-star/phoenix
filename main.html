@@ -5275,6 +5275,25 @@ background:linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.28) 46% 54
                             </div>
                             <p class="ch-modehint" id="chAutoHint"></p>
                         </div>
+                        <div class="ch-card ch-xcard" id="chXCard" hidden>
+                            <span class="ch-label">Extra cheats</span>
+                            <div class="ch-seg" id="chXMode">
+                                <button type="button" data-x="off" class="on">Off</button>
+                                <button type="button" data-x="wrong">Wrong</button>
+                                <button type="button" data-x="opt1">#1</button>
+                                <button type="button" data-x="opt2">#2</button>
+                                <button type="button" data-x="opt3">#3</button>
+                                <button type="button" data-x="opt4">#4</button>
+                            </div>
+                            <div class="ch-row" style="margin-top:10px">
+                                <label class="ch-field">
+                                    <span class="ch-label">Set score</span>
+                                    <input class="ch-input" id="chXScore" type="number" min="0" max="999999" placeholder="e.g. 999999" autocomplete="off" />
+                                </label>
+                                <button class="ch-btn" id="chXScoreGo" type="button">Apply to all</button>
+                            </div>
+                            <p class="ch-modehint" id="chXHint"></p>
+                        </div>
                         <div class="ch-card">
                             <div class="ch-card-h">Bots <span id="chRosterCount">0</span></div>
                             <div class="ch-chips" id="chChips"></div>
