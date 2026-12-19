@@ -1669,7 +1669,7 @@
             transform: translateY(0);
         }
 
-        .bg-screen {
+        .bg-screen, .music-screen {
             position: fixed;
             inset: 0;
             z-index: 200;
@@ -1680,7 +1680,7 @@
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .bg-screen.open {
+        .bg-screen.open, .music-screen.open {
             transform: translateY(0);
         }
 
@@ -4481,7 +4481,7 @@
         .effects-screen,
         .cheats-screen,
         .ai-screen,
-        .bg-screen {
+        .bg-screen, .music-screen {
             transform: none;
             transform-origin: 0 0;
             transition: none;
@@ -4499,7 +4499,7 @@
         .effects-screen.opm-genie,
         .cheats-screen.opm-genie,
         .ai-screen.opm-genie,
-        .bg-screen.opm-genie {
+        .bg-screen.opm-genie, .music-screen.opm-genie {
             visibility: visible;
         }
 
@@ -4508,7 +4508,7 @@
         .effects-screen::after,
         .cheats-screen::after,
         .ai-screen::after,
-        .bg-screen::after,
+        .bg-screen::after, .music-screen::after,
         .settings-inner::after {
             content: '';
             position: absolute;
@@ -5473,6 +5473,90 @@
         </div>
     </div>
 
+<style id="ui-music">
+.music-screen{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#09090f;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.music-screen.open{transform:translateY(0)}
+.music-screen.opm-genie{visibility:visible}
+.music-screen:not(.open):not(.opm-genie){visibility:hidden}
+.music-chips{display:flex;gap:8px;padding:12px clamp(20px,4vw,44px) 0;flex-shrink:0}
+.music-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);border-radius:999px;padding:7px 16px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.music-chip:hover{color:#fff}
+.music-chip.on{background:#8b7cf6;border-color:#8b7cf6;color:#fff}
+.music-scroll{flex:1;min-height:0;overflow-y:auto;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:#1a1a28 transparent}
+.music-wrap{max-width:920px;margin:0 auto;padding:14px clamp(20px,4vw,44px) 120px}
+.music-row{display:flex;align-items:center;gap:14px;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .15s}
+.music-row:hover{background:rgba(255,255,255,.05)}
+.music-row-cover{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#1a1a28;flex-shrink:0}
+.music-row-main{flex:1;min-width:0}
+.music-row-title{font-size:14px;font-weight:500;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-row-artist{font-size:12px;color:rgba(255,255,255,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.music-row-dur{font-size:12px;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums;flex-shrink:0}
+.music-row-like{background:none;border:none;color:rgba(255,255,255,.28);cursor:pointer;padding:6px;display:flex;align-items:center;flex-shrink:0}
+.music-row-like:hover{color:#f472b6}
+.music-row-like.on{color:#f472b6}
+.music-row-like svg{width:16px;height:16px;fill:currentColor}
+.music-row-playing .music-row-title{color:#a78bfa}
+.music-empty{padding:70px 0;text-align:center;color:rgba(255,255,255,.35);font-size:14px}
+.music-player{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px clamp(20px,4vw,44px);background:rgba(10,10,17,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);z-index:5}
+.music-p-cover{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#1a1a28;flex-shrink:0}
+.music-p-info{width:190px;min-width:0;flex-shrink:0}
+.music-p-title{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-p-artist{font-size:11px;color:rgba(255,255,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.music-p-controls{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0}
+.music-p-btn{background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.15s}
+.music-p-btn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.music-p-btn svg{width:20px;height:20px;fill:currentColor}
+.music-p-play{background:#8b7cf6;color:#fff;width:38px;height:38px}
+.music-p-play:hover{background:#a78bfa;color:#fff}
+.music-p-play svg{width:16px;height:16px}
+.music-p-prog{display:flex;align-items:center;gap:10px;width:170px;flex-shrink:0}
+.music-p-bar{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.14);cursor:pointer;position:relative}
+.music-p-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#8b7cf6;width:0%}
+.music-p-time{font-size:11px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+@media(max-width:760px){.music-p-info{width:96px}.music-p-prog{width:80px}}
+</style>
+
+<div class="music-screen" id="musicScreen">
+        <div class="screen-header">
+            <div class="screen-header-left" onclick="closeMusic()" style="cursor:default">
+                <span class="screen-header-title" role="img"><img class="hdr-logo" src="phoenix.png" style="height:1em;width:auto;vertical-align:-0.15em"></span>
+                <span class="screen-header-sub">music</span>
+            </div>
+            <div class="effects-search-bar">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input class="effects-search-input" id="musicSearch" type="text" placeholder="Search songs or artists…" autocomplete="off"/>
+            </div>
+            <button class="screen-minimize-btn" onclick="closeMusic()">
+                <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+        <div class="music-chips" id="musicChips">
+            <button class="music-chip on" data-mv="trending" type="button">Trending</button>
+            <button class="music-chip" data-mv="liked" type="button">Liked</button>
+        </div>
+        <div class="music-scroll" id="musicScroll">
+            <div class="music-wrap" id="musicWrap">
+                <div class="music-list" id="musicList"></div>
+            </div>
+        </div>
+        <div class="music-player" id="musicPlayer">
+            <img class="music-p-cover" id="musicPCover" alt=""/>
+            <div class="music-p-info">
+                <div class="music-p-title" id="musicPTitle">Nothing playing</div>
+                <div class="music-p-artist" id="musicPArtist">pick a song</div>
+            </div>
+            <div class="music-p-prog" id="musicPProg">
+                <div class="music-p-bar" id="musicPBar"><div class="music-p-fill" id="musicPFill"></div></div>
+                <span class="music-p-time" id="musicPTime">0:00</span>
+            </div>
+            <div class="music-p-controls">
+                <button class="music-p-btn" id="musicPrev" type="button" title="Previous"><svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z"/><path d="M5 19V5"/></svg></button>
+                <button class="music-p-btn music-p-play" id="musicPlay" type="button" title="Play"><svg viewBox="0 0 24 24" id="musicPlayIco"><path id="musicPlayPath" d="M8 5v14l11-7z"/></svg></button>
+                <button class="music-p-btn" id="musicNext" type="button" title="Next"><svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></svg></button>
+            </div>
+        </div>
+    </div>
+
     <nav class="bottom-nav" id="bottomNav">
         <div class="nav-stats">
             <span class="nav-stat">Made by Jacob</span>
@@ -5508,6 +5592,14 @@
                     <path d="M17 16.5h4" />
                 </svg>
                 Movies
+            </button>
+            <button class="nav-item" id="navMusic" onclick="openMusic()">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+                Music
             </button>
             <button class="nav-item" id="navEffects" onclick="openEffects()">
                 <svg viewBox="0 0 24 24">
@@ -5553,7 +5645,7 @@
 .effects-screen:not(.open):not(.opm-genie),
 .cheats-screen:not(.open):not(.opm-genie),
 .ai-screen:not(.open):not(.opm-genie),
-.bg-screen:not(.open):not(.opm-genie) { visibility: hidden; }
+.bg-screen:not(.open):not(.opm-genie), .music-screen:not(.open):not(.opm-genie) { visibility: hidden; }
 
 .panel:not(.open) { visibility: hidden; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s; }
 .game-player:not(.open) { visibility: hidden; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s; }
@@ -6937,16 +7029,16 @@ body {
 .ai-model-popup { background-color: rgba(14, 12, 24, 0.98); }
 .cm-modal { background: rgba(3, 3, 7, 0.94); }
 
-.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open),
-.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open),
-.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) {
+.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open),
+.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open),
+.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open) {
     visibility: hidden;
     transition: visibility 0s linear 0.6s;
 }
 
-.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i,
-.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i,
-.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen).open) i {
+.hw-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open) i,
+.xm-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open) i,
+.tg-deco:has(~ :is(.panel.browsing, .game-player, .mp, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen).open) i {
     animation-play-state: paused;
 }
 
@@ -7069,7 +7161,7 @@ body {
 .movies-screen,
 .effects-screen,
 .cheats-screen,
-.ai-screen { background: var(--surface); }
+.ai-screen, .music-screen { background: var(--surface); }
 
 .screen-header { border-bottom-color: var(--line-1); }
 .screen-header-sub { color: var(--text-3); }
@@ -7409,7 +7501,7 @@ body {
     display: block;
 }
 
-div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player).open) > .hw-deco {
+div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen, .game-player).open) > .hw-deco {
     display: none;
 }
 
@@ -7590,7 +7682,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .movies-screen,
 .effects-screen,
 .cheats-screen,
-.ai-screen {
+.ai-screen, .music-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(255, 98, 0, 0.14), transparent 70%), #0c0710;
 }
 
@@ -7692,7 +7784,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
     display: block;
 }
 
-div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player).open) > .xm-deco {
+div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen, .game-player).open) > .xm-deco {
     display: none;
 }
 
@@ -7854,7 +7946,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .movies-screen,
 .effects-screen,
 .cheats-screen,
-.ai-screen {
+.ai-screen, .music-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(70, 130, 255, 0.14), transparent 70%), #070d1c;
 }
 
@@ -8121,7 +8213,7 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 .movies-screen,
 .effects-screen,
 .cheats-screen,
-.ai-screen {
+.ai-screen, .music-screen {
     background: radial-gradient(ellipse 90% 40% at 50% 115%, rgba(232, 120, 30, 0.13), transparent 70%), #0d0807;
 }
 
@@ -8387,7 +8479,7 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 </style>
 
 <style id="phx-ai-bg">
-.ai-screen { background: transparent !important; }
+.ai-screen, .music-screen { background: transparent !important; }
 .ai-sidebar { background: rgba(10, 10, 18, 0.55) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
 .ai-main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 5, 12, 0.18), rgba(5, 5, 12, 0.38)); pointer-events: none; }
 </style>
