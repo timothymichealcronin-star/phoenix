@@ -8367,13 +8367,13 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 .game-player-loading { color: var(--t-loadtext, rgba(255, 255, 255, 0.4)); }
 </style>
 <style id="ui-tabs">
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player, .mp) {
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen, .game-player, .mp) {
     position: absolute;
     inset: 0;
     transform: none;
 }
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .game-player) { transition: none; }
-#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen) { z-index: 2; }
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen, .game-player) { transition: none; }
+#tabViews > :is(.games-screen, .movies-screen, .effects-screen, .cheats-screen, .ai-screen, .music-screen) { z-index: 2; }
 #tabViews > .game-player { z-index: 3; }
 #tabViews > .mp { z-index: 5; }
 #tabViews > .mv-modal { position: absolute; z-index: 4; }
@@ -8479,7 +8479,8 @@ summary:focus-visible { outline-color: rgba(var(--t-b), 0.7); }
 </style>
 
 <style id="phx-ai-bg">
-.ai-screen { background: transparent !important; }
+.ai-screen, .music-screen { background: transparent !important; }
+body:has(.music-screen.open) .panel .addr-wrap { display: none !important; }
 .ai-sidebar { background: rgba(10, 10, 18, 0.55) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
 .ai-main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 5, 12, 0.18), rgba(5, 5, 12, 0.38)); pointer-events: none; }
 </style>
