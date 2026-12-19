@@ -23,7 +23,8 @@ let _muList=[],_muIdx=-1,_muAudio=null,_muView="trending",_muSeq=0,_muInitDone=!
 const _muEl=id=>document.getElementById(id);
 const _muFmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const _muPlays=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":""+n;
-const _muMap=t=>{const u=t.user||{};return{id:String(t.id||t.track_id||""),title:t.title||"untitled",artist:u.name||u.handle||"unknown",dur:+t.duration||0,plays:+t.play_count||0,cover:t.cover_art_sizes?"https://audius.co/1/ipfs/"+t.cover_art_sizes:"",stream:t.stream&&t.stream.url||""}};
+const _muCover=t=>{const a=t.artwork||{},u=a["480x480"]||a["150x150"]||Object.values(a)[0];if(u)return imgProxy(u);const c=t.cover_art_sizes;return c?imgProxy("https://cn3.mainnet.audiusindex.org/content/"+c+"/480x480.jpg"):""};
+const _muMap=t=>{const u=t.user||{};return{id:String(t.id||t.track_id||""),title:t.title||"untitled",artist:u.name||u.handle||"unknown",dur:+t.duration||0,plays:+t.play_count||0,cover:_muCover(t),stream:t.stream&&t.stream.url||""}};
 const _muLikes=()=>{try{return JSON.parse(localStorage.getItem("phx_music_likes")||"[]")}catch(e){return[]}};
 const _muSaveLikes=l=>{try{localStorage.setItem("phx_music_likes",JSON.stringify(l.slice(0,300)))}catch(e){}};
 const _muLiked=id=>_muLikes().some(t=>t.id===id);
