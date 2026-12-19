@@ -81,3 +81,18 @@ a.addEventListener("timeupdate",()=>{const pc=_muEl("musicPCover");_muEl("musicP
 a.addEventListener("loadedmetadata",()=>{_muEl("musicPTime")&&(_muEl("musicPTime").textContent=_muFmt(a.duration))});
 a.addEventListener("ended",()=>_muNext(1));a.addEventListener("play",_muUI);a.addEventListener("pause",_muUI);
 _muLoad()}
+
+/* settings window: drag + resize */
+(function(){const scr=document.getElementById("settingsScreen");if(!scr)return;const inner=document.querySelector("#settingsScreen .settings-inner");if(!inner)return;
+const hdr=inner.querySelector(".screen-header");if(!hdr)return;
+const rz=document.createElement("div");rz.className="phx-settings-resize";rz.title="Drag to resize";inner.appendChild(rz);
+let ready=!1;const ensure=()=>{if(ready)return;ready=!0;const r=inner.getBoundingClientRect();inner.style.position="absolute";inner.style.left=r.left+"px";inner.style.top=r.top+"px";inner.style.width=r.width+"px";inner.style.height=r.height+"px";inner.style.margin="0";inner.style.maxWidth="none";inner.style.maxHeight="none"};
+const start=(e,mode)=>{if(e.button!==void 0&&0!==e.button)return;ensure();const r=inner.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,sl=r.left,st=r.top,sw=r.width,sh=r.height;let moved=0;
+const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));let L=sl+dx,T=st+dy,W=sw,H=sh,MW=scr.clientWidth,MH=scr.clientHeight;
+if("move"===mode){L=Math.min(Math.max(L,-W+100),MW-100);T=Math.min(Math.max(T,0),MH-40)}else{W=Math.min(Math.max(sw+dx,380),MW-16);H=Math.min(Math.max(sh+dy,280),MH-16);L=Math.min(L,MW-W-8);T=Math.min(T,MH-H-8);inner.style.width=W+"px";inner.style.height=H+"px"}
+inner.style.left=L+"px";inner.style.top=T+"px"};
+const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
+if(moved>5){const blk=e=>{e.stopPropagation();e.preventDefault();e.stopImmediatePropagation()};scr.addEventListener("click",blk,{capture:!0,once:!0});setTimeout(()=>scr.removeEventListener("click",blk,{capture:!0}),400)}};
+addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);e.preventDefault()};
+hdr.addEventListener("pointerdown",e=>{if(e.target.closest("button,input,textarea,select,a,.screen-header-left"))return;start(e,"move")});
+rz.addEventListener("pointerdown",e=>{e.stopPropagation();start(e,"resize")})})();
