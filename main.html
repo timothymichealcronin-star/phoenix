@@ -7843,6 +7843,9 @@ div:has(> :is(.panel.browsing, .games-screen, .movies-screen, .effects-screen, .
 @keyframes xmItw { 0%, 100% { transform: rotate(-6deg); filter: brightness(1); } 50% { transform: rotate(6deg); filter: brightness(1.4); } }
 html.xm-off .xm-ititle { display: none !important; }
 </style>
+<script>
+(function(){var B={t1:[71,40,38,-12]};function fix(){document.querySelectorAll(".xm-ititle").forEach(function(el){var k=el.classList.contains("t2")?"t2":"t1",b=el.parentElement&&el.parentElement.getBoundingClientRect();if(!b||!b.width)return;var v=B[k]||B.t1;el.style.left="calc("+v[0]+"% + "+(v[2]/b.width*100)+"%)";el.style.top="calc("+v[1]+"% + "+(v[3]/b.height*100)+"%)")})}addEventListener("resize",fix);addEventListener("fullscreenchange",fix);addEventListener("load",fix);document.addEventListener("DOMContentLoaded",fix)})();
+</script>
 <style id="theme-Christmas" media="not all">
 .panel .addr-wrap:focus-within, .ch-input:focus, .games-search-bar:focus-within, .effects-search-bar:focus-within { border-color: rgba(214, 230, 255, 0.42); }
 :host {
