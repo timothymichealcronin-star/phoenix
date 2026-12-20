@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+
+<html  dir="ltr" lang="es-mx" xml:lang="es-mx">
+<head><base href="https://aulas.educazion.net/">
+    <title>Inicio | educazion.net</title>
+    <link rel="shortcut icon" href="https://aulas.educazion.net/pluginfile.php/1/theme_edmo/favicon/1796399734/logotrans.ico" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, Inicio | educazion.net" />
+<link rel="stylesheet" type="text/css" href="https://aulas.educazion.net/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://aulas.educazion.net/theme/styles.php/edmo/1796399734_1795904277/all" />
+<script>
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/aulas.educazion.net","apibase":"https:\/\/aulas.educazion.net\/r.php\/api","homeurl":{},"sesskey":"xAK3iWwBmA","sessiontimeout":"7200","sessiontimeoutwarning":"600","themerev":"1796399734","slasharguments":1,"theme":"edmo","iconsystemmodule":"core\/icon_system_fontawesome","jsrev":"1795904042","admin":"admin","svgicons":true,"usertimezone":"Am\u00e9rica\/Cd de M\u00e9xico","language":"es_mx","courseId":1,"courseContextId":2,"contextid":2,"contextInstanceId":1,"langrev":1797502709,"templaterev":"1795904042","siteId":1,"userId":0};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/aulas.educazion.net\/lib\/yuilib\/3.18.1\/","comboBase":"https:\/\/aulas.educazion.net\/theme\/yui_combo.php?","combine":true,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/aulas.educazion.net\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/aulas.educazion.net\/theme\/yui_combo.php?","combine":true,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/aulas.educazion.net\/theme\/yui_combo.php?m\/1795904042\/","combine":true,"comboBase":"https:\/\/aulas.educazion.net\/theme\/yui_combo.php?","ext":false,"root":"m\/1795904042\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-form-shortforms":{"requires":["node","base","selector-css3"]},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form","datatype-date-format"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-event","moodle-core-notification-dialogue","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-qbank_editquestion-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-warning","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emojipicker-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_h5p-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-beautify":{},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]}}},"gallery":{"name":"gallery","base":"https:\/\/aulas.educazion.net\/lib\/yuilib\/gallery\/","combine":true,"comboBase":"https:\/\/aulas.educazion.net\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1795904042\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/aulas.educazion.net\/lib\/javascript.php\/1795904042\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/aulas.educazion.net\/lib\/javascript.php\/1795904042\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]}},"logInclude":[],"logExclude":[],"logLevel":null};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+<meta name="description" content="Educazion.net International School Corp" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body  id="page-site-index" class="limitedwidth format-site course path-site dir-ltr lang-es_mx yui-skin-sam yui3-skin-sam aulas-educazion-net pagelayout-frontpage course-1 context-2 notloggedin theme ">
+<div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
+
+<div id="wrapper" class=" edmo-page-wrapper   body-">
+
+    <div class="navbar-area ">
+        <div class="edmo-responsive-nav">
+            <div class="container">
+                <div class="edmo-responsive-menu">
+                        <div class="logo">
+                            <a href="https://aulas.educazion.net/">
+                                    <img src="https://aulas.educazion.net/pluginfile.php/1/theme_edmo/mobile_logo/1796399734/logotrans.png" alt="educazion.net"   style="width:50px;max-width:none!important;height:50px;max-height:none!important;" >
+    
+                            </a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="edmo-nav">
+            <div class="container-fluid">
+                <nav class="navbar navbar-expand-md navbar-light">
+                        <a class="navbar-brand" href="https://aulas.educazion.net/">
+                                <img src="https://aulas.educazion.net/pluginfile.php/1/theme_edmo/main_logo/1796399734/logotrans.png" alt="educazion.net"   style="width:75px;max-width:none!important;height:75px;max-height:none!important;" >
+    
+                        </a>
+    
+                    <div class="collapse navbar-collapse mean-menu">
+    
+                        <ul id="menu-primary-menu" class="navbar-nav">
+                            <!-- custom_menu -->
+                            <li class="nav-item">
+    <a class="nav-link" href="https://aulas.educazion.net/course/view.php?id=1" >Inicio</a>
+</li><li class="nav-item">
+    <a class="nav-link" href="https://aulas.educazion.net/my/courses.php" >Mis cursos</a>
+</li>
+                        </ul>
+    
+                        
+    
+                                <div class="others-option d-flex align-items-center">
+                                
+                                    <div class="option-item">
+                                        <a href="https://aulas.educazion.net/login/index.php" class="default-btn">
+    
+                                        <i class=""></i>
+                                        Iniciar Sesión<span></span>
+                                        </a>
+                                    </div>
+                                </div>
+    
+                    </div>
+            
+                </nav>
+            </div>
+        </div>
+        <div class="others-option-for-responsive">
+            <div class="container">
+                <div class="dot-menu">
+                    <div class="inner">
+                        <i class='bx bx-search'></i>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="option-inner">
+    
+                                <div class="option-item">
+                                    <a href="https://aulas.educazion.net/login/index.php" class="default-btn">
+    
+                                    <i class=""></i>
+                                    Iniciar Sesión<span></span>
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="edmo-page-drawers drawers   drag-container">
+        <div class=" drag-container">
+            <div class="drawer-toggles d-flex">
+            </div>
+
+                <div class="page-title-area">
+                    <div class="container">
+                        <div class="page-title-content">
+                            <nav aria-label="Barra de Navegación">
+    <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="https://aulas.educazion.net/"
+                        aria-current="page"
+                        
+                        
+                    >
+                        Inicio
+                    </a>
+                </li>
+        </ol>
+</nav>
+                            <h2>Educazion.net International School Corp</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+            <div class="edmo-fullwidth-top" aria-label="Bloques">
+                <aside id="block-region-fullwidth-top" class="block-region" data-blockregion="fullwidth-top" data-droptarget="1" aria-labelledby="fullwidth-top-block-region-heading"><h2 class="sr-only" id="fullwidth-top-block-region-heading">Bloques</h2></aside>
+            </div>
+
+            <div id="edmos-settings-menu-container" class="edmos-settings-menu-container">
+                <div id="edmo-settings-menu-inner">
+                </div>
+            </div>
+
+            <div>
+    <a class="sr-only sr-only-focusable" href="#maincontent">Saltar al contenido principal</a>
+</div><script src="https://aulas.educazion.net/lib/javascript.php/1795904042/lib/polyfills/polyfill.js"></script>
+<script src="https://aulas.educazion.net/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js"></script><script src="https://aulas.educazion.net/theme/jquery.php/core/jquery-3.7.1.min.js"></script>
+<script src="https://aulas.educazion.net/lib/javascript.php/1795904042/lib/javascript-static.js"></script>
+<script src="https://aulas.educazion.net/theme/javascript.php/edmo/1796399734/head"></script>
+<script>
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+
+            <div>
+                
+                    <div id="page" class="container d-print-block bottom-region-main-box">
+                        <div id="page-content" class="d-print-block">
+                            <div id="region-main-box">
+                                <div class="row">
+
+                                        <div class="col-lg-12">
+
+                                        
+                                        <div id="region-main"  aria-label="Contenido">
+
+                                        <div class="edmo-full-header">
+                                            <header id="page-header" class="nizamiyya-container-fluid">
+    <div class="d-flex flex-wrap">
+        <div class="ml-auto d-flex">
+            
+        </div>
+        <div id="course-header">
+            
+        </div>
+    </div>
+    <div class="d-sm-flex align-items-center">
+                <div class="mr-auto">
+                    <div class="page-context-header"><div class="page-header-headings"><h3 id='' class='h2'>Educazion.net International School Corp</h3></div></div>
+                </div>
+        <div class="header-actions-container ml-auto" data-region="header-actions-container">
+        </div>
+
+    </div>
+</header>
+                                        </div>
+
+
+
+                                                <aside id="block-region-above-content" class="block-region" data-blockregion="above-content" data-droptarget="1" aria-labelledby="above-content-block-region-heading"><h2 class="sr-only" id="above-content-block-region-heading">Bloques</h2></aside>
+
+                                            <div class="edmo-main">
+                                                <span class="notifications" id="user-notifications"></span>
+                                                
+
+
+
+                                                <span id="maincontent" tabindex="-1"></span><a class="skip-block skip aabtn" href="#skipsitenews">Omitir anuncios del sitio</a><div id="site-news-forum"><h3 id='' class='main page-section-title-hide'>Anuncios del sitio</h3><div id="discussion-list-6b282f5cdf7056b282f5cdab1a2" data-contextid="81" data-cmid="1" data-name="Anuncios del sitio" data-group="" data-grading-component="" data-grading-component-subtype="" data-gradable-itemtype="forum" data-initialuserid="6" >
+
+
+    
+
+
+    <div class="py-3">
+    </div>
+
+           <article
+    id="p197514"
+    class="forum-post-container mb-2"
+    data-post-id="197514"
+    data-region="post"
+    data-target="197514-target"
+    tabindex="0"
+    aria-labelledby="post-header-197514-6b282f5cdf7056b282f5cdab1a2"
+    aria-describedby="post-content-197514"
+>
+    <div
+        class="d-flex border p-2 mb-2 forumpost focus-target  "
+        aria-label="Tutoriales Educazion.net por Victor Ugalde"
+        data-post-id="197514" data-content="forum-post"
+    >
+        
+
+        <div class="d-flex flex-column w-100"  data-region-content="forum-post-core">
+            <header id="post-header-197514-6b282f5cdf7056b282f5cdab1a2" class="mb-2 header row d-flex">
+                        <div class="me-2" style="width: 45px;">
+                                <img
+                                    class="rounded-circle w-100"
+                                    src="https://aulas.educazion.net/pluginfile.php/17/user/icon/edmo/f1?rev=161831"
+                                    alt="Imagen de Victor Ugalde"
+                                    aria-hidden="true"
+                                    title="Imagen de Victor Ugalde"
+                                >
+                        </div>
+                <div class="d-flex flex-column">
+                        <h3 class="h6 font-weight-bold mb-0" data-region-content="forum-post-core-subject" data-reply-subject="Re: Tutoriales Educazion.net" >Tutoriales Educazion.net</h3>
+                        <div class="mb-3" tabindex="-1">
+                            por <a href="https://aulas.educazion.net/user/view.php?id=6&course=1">Victor Ugalde</a> - <time datetime="2026-06-19T17:44:27-06:00">viernes, 19 de junio de 2026, 17:44</time>
+                        </div>
+                </div>
+            </header>
+
+            <div class="d-flex body-content-container">
+                        <div class="me-2 author-groups-container" style="width: 45px; flex-shrink: 0">
+                        </div>
+
+                <div class="no-overflow w-100 content-alignment-container">
+                    <div id="post-content-197514" class="post-content-container">
+                        <p><span class="mediaplugin mediaplugin_youtube">
+<iframe title="YouTube" width="1280" height="720" style="border:0;"
+        src="https://www.youtube.com/embed/KpNiLR78BhY?rel=0&wmode=transparent" allow="fullscreen" loading="lazy"></iframe>
+</span></p>
+<p><span class="mediaplugin mediaplugin_youtube">
+<iframe title="YouTube" width="1280" height="720" style="border:0;"
+        src="https://www.youtube.com/embed/TBAx-V2zQjM?rel=0&wmode=transparent" allow="fullscreen" loading="lazy"></iframe>
+</span></p>
+
+<p>
+    <span class="mediaplugin mediaplugin_youtube">
+        <iframe title="Cómo inscribirse a cursos extracurriculares" width="1280" height="720" src="https://www.youtube.com/embed/O6Vah4hyS_8?rel=0" style="border:0;" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy">
+        </iframe>
+    </span>
+</p>
+                    </div>
+
+
+
+                        
+
+
+                            <div class="d-flex flex-wrap">
+                                    <div
+                                        class="post-actions d-flex align-self-end justify-content-end flex-wrap ms-auto p-1"
+                                        data-region="post-actions-container"
+                                        role="menubar"
+                                        aria-label="Tutoriales Educazion.net por Victor Ugalde"
+                                        aria-controls="p197514"
+                                    >
+                                                <a
+                                                    data-region="post-action"
+                                                    href="https://aulas.educazion.net/mod/forum/discuss.php?d=190958#p197514"
+                                                    class="btn btn-link"
+                                                    title="Enlace permanente a esta publicación"
+                                                    aria-label="Enlace permanente a esta publicación"
+                                                    role="menuitem"
+                                                >
+                                                    Enlace permanente
+                                                </a>
+                                    </div>
+                            </div>
+
+                                           <div class="link text-end">
+                       <a href="https://aulas.educazion.net/mod/forum/discuss.php?d=190958"
+                          aria-label="Discutir el tópico: Tutoriales Educazion.net">
+                           Discutir este tópico/tema
+                       </a>&nbsp;(0 respuestas hasta el momento)
+                   </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div data-region="replies-container">
+        </div>
+</article>
+
+</div></div><span class="skip-block-to" id="skipsitenews" tabindex="-1"></span><br /><a class="skip-block skip aabtn" href="#skipcategories">Omitir categorías</a><div id="frontpage-category-names"><h3 id='' class='main page-section-title-hide'>Categorías</h3><div class="course_category_tree clearfix frontpage-category-names"><div class="collapsible-actions"><a class="collapseexpand aabtn" href="#">Expandir todo</a></div><div class="content"><div class="container"><div class="courses row courses_container">
+        <div class="col-lg-4 col-md-6">
+            <div class="courses_list_content">
+                <div class="single-courses-box">
+                    <div class="courses-image">
+                        <a href="https://aulas.educazion.net/course/index.php?categoryid=2" class="d-block image">
+                            <img class="img-whp" src="https://aulas.educazion.net/pluginfile.php/18/coursecat/description/Preescolar%202.png" alt="Preescolar">
+                        </a>
+                        
+                        <div class="price shadow">
+                            <span class="new-price">3 Cursos</span>
+                        </div>
+                    </div>
+
+                    <div class="courses-content">
+                        <div class="course-author d-flex align-items-center">
+                            <span>Modificado 28 noviembre 2026</span>
+                        </div>
+
+                        <h3><a href="https://aulas.educazion.net/course/index.php?categoryid=2">Preescolar</a></h3>
+                        <div class="rating">
+                            <div class="no-overflow"><p dir="ltr" style="text-align: left;"><br></p><div style="text-align: center;"> </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="courses_list_content">
+                <div class="single-courses-box">
+                    <div class="courses-image">
+                        <a href="https://aulas.educazion.net/course/index.php?categoryid=3" class="d-block image">
+                            <img class="img-whp" src="https://aulas.educazion.net/pluginfile.php/19/coursecat/description/Geograf%C3%ADa%203.png" alt="Primaria">
+                        </a>
+                        
+                        <div class="price shadow">
+                            <span class="new-price">6 Categorías</span>
+                        </div>
+                    </div>
+
+                    <div class="courses-content">
+                        <div class="course-author d-flex align-items-center">
+                            <span>Modificado 28 noviembre 2026</span>
+                        </div>
+
+                        <h3><a href="https://aulas.educazion.net/course/index.php?categoryid=3">Primaria</a></h3>
+                        <div class="rating">
+                            <div class="no-overflow"><p dir="ltr" style="text-align: center;"> <br></p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="courses_list_content">
+                <div class="single-courses-box">
+                    <div class="courses-image">
+                        <a href="https://aulas.educazion.net/course/index.php?categoryid=4" class="d-block image">
+                            <img class="img-whp" src="https://aulas.educazion.net/pluginfile.php/20/coursecat/description/Espa%C3%B1ol%209.png" alt="Secundaria">
+                        </a>
+                        
+                        <div class="price shadow">
+                            <span class="new-price">3 Categorías</span>
+                        </div>
+                    </div>
+
+                    <div class="courses-content">
+                        <div class="course-author d-flex align-items-center">
+                            <span>Modificado 28 noviembre 2026</span>
+                        </div>
+
+                        <h3><a href="https://aulas.educazion.net/course/index.php?categoryid=4">Secundaria</a></h3>
+                        <div class="rating">
+                            <div class="no-overflow"><p dir="ltr" style="text-align: center;"><br></p><div style="text-align: center;"> </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="courses_list_content">
+                <div class="single-courses-box">
+                    <div class="courses-image">
+                        <a href="https://aulas.educazion.net/course/index.php?categoryid=5" class="d-block image">
+                            <img class="img-whp" src="https://aulas.educazion.net/pluginfile.php/21/coursecat/description/Inform%C3%A1tica1.png" alt="Extracurriculares">
+                        </a>
+                        
+                        <div class="price shadow">
+                            <span class="new-price">30 Cursos</span>
+                        </div>
+                    </div>
+
+                    <div class="courses-content">
+                        <div class="course-author d-flex align-items-center">
+                            <span>Modificado 28 noviembre 2026</span>
+                        </div>
+
+                        <h3><a href="https://aulas.educazion.net/course/index.php?categoryid=5">Extracurriculares</a></h3>
+                        <div class="rating">
+                            <div class="no-overflow"><p dir="ltr" style="text-align: center;"> <br></p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></div></div></div></div></div><span class="skip-block-to" id="skipcategories" tabindex="-1"></span><br />
+
+
+                                                
+                                                
+                                            </div>
+
+                                                <aside id="block-region-below-content" class="block-region" data-blockregion="below-content" data-droptarget="1" aria-labelledby="below-content-block-region-heading"><h2 class="sr-only" id="below-content-block-region-heading">Bloques</h2></aside>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <aside id="block-region-fullwidth-bottom" class="block-region" data-blockregion="fullwidth-bottom" data-droptarget="1" aria-labelledby="fullwidth-bottom-block-region-heading"><h2 class="sr-only" id="fullwidth-bottom-block-region-heading">Bloques</h2></aside>
+            </div>
+            <div class="footer-area">
+                <div class="container">
+                    <div class="row">
+                            <div class="col-sm-12 col-md-6 offset-md-3 text-center">
+                                <div class="single-footer-widget">
+                                        <a class="logo d-inline-block" href="https://aulas.educazion.net/">
+            
+                                                <h2   style="width:100px;max-width:none!important;height:100px;max-height:none!important;" >educazion.net</h2>
+                                        </a>
+            
+            
+                                        <p><div style="font-family: Montserrat, Arial, sans-serif; color: #ffffff; text-align: center; line-height: 1.7;">
+
+  <div style="text-align: center; margin-bottom: 22px; font-size: 13px;">
+    <a href="https://educazion.net" style="color: #ffffff; text-decoration: none;">
+      🌐 educazion.net
+    </a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="tel:2224545670" style="color: #ffffff; text-decoration: none;">
+      ☎ Teléfono: (222) 454-5670
+    </a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="mailto:cescolar@educazion.net" style="color: #ffffff; text-decoration: none;">
+      ✉ cescolar@educazion.net
+    </a>
+  </div>
+
+  <div style="margin-bottom: 18px; font-size: 14px;">
+    <strong>Educazion.net International School Corp</strong>
+    <br>
+    7901 4TH ST N STE 300
+    <br>
+    ST. PETERSBURG, FL 33702
+  </div>
+
+  <div style="font-size: 13px;">
+    Copyright &copy; 2026
+    <br>
+    <a href="https://educazion.net" style="color: #ffffff; text-decoration: none;">
+      educazion.net
+    </a>
+  </div>
+
+</div>
+</p>
+            
+                                    <ul class="social-link">
+                                            <li><a class="d-block"  target="_blank"  href="https://www.facebook.com/educazionOficial"><i class="fa fa-facebook"></i></a></li>
+                                            <li><a class="d-block"  target="_blank"  href="https://www.youtube.com/@educaziontv"><i class="fa fa-youtube-play"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                    </div>
+                                <div class="footer-bottom-area">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-6">
+                        <p></p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-6">
+                        <ul>
+                                                    </ul>
+                    </div>
+                </div>
+            </div>
+        
+                </div>
+            
+                <div class="lines">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+            
+                <div class="go-top"><i class='bx bx-chevron-up'></i></div>
+            
+            
+<!-- EducaBot: pegar TODO esto en "Antes de cerrar BODY" (HTML adicional de Moodle) -->
+<style>
+  #educabot-toggle {
+    position: fixed; right: 20px; bottom: 20px;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #1C3257; color: #FFFFFF; border: 2px solid #D1B786;
+    font-size: 26px; line-height: 1; cursor: pointer; z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  #educabot-toggle:hover { background: #9B643B; }
+  #educabot-frame {
+    position: fixed; right: 20px; bottom: 90px;
+    width: 380px; height: 560px;
+    max-width: calc(100vw - 40px); max-height: calc(100vh - 120px);
+    border: 0; border-radius: 12px; background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 10000;
+  }
+  #educabot-frame[hidden] { display: none; }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  console.log('EducaBot: script iniciado');
+
+  // ========================================
+  // CONFIGURACIÓN
+  // ========================================
+  const CONFIG = {
+    webhookUrl: 'https://n8n-n8n.5gad6x.easypanel.host/webhook/7d20c915-5209-418f-8cc0-87b5548f1c8c/chat',
+    chatbotName: 'EducaBot',
+    chatbotSubtitle: 'Asistente Virtual. Todas las conversaciones son grabadas.',
+    moodlePlatform: 'https://aulas.educazion.net'
+  };
+
+  // ========================================
+  // UTILIDADES
+  // ========================================
+  function generateDetailedTimestamps() {
+    const now = new Date();
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return {
+      utc: now.toISOString(),
+      epoch: now.getTime(),
+      localReadable: now.toLocaleString('es-MX', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+      }),
+      timeOnly: now.toLocaleTimeString('es-MX', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }),
+      timezoneOffset: now.getTimezoneOffset(),
+      timezone: tz
+    };
+  }
+
+  function isGeniallyPage() {
+    const url = window.location.href;
+    return url.includes('genial.ly') || url.includes('genially.com');
+  }
+
+  // ========================================
+  // EXAMEN (intentos limitados) vs ACTIVIDAD (ilimitada)
+  // ========================================
+  async function isExamWithLimitedAttempts() {
+    if (!document.body.classList.contains('path-mod-quiz') && !window.location.href.includes('/mod/quiz/')) {
+      return false;
+    }
+
+    let cmid = null;
+    const classMatch = document.body.className.match(/(?:cmid-|context-module-)(\d+)/);
+    if (classMatch) {
+      cmid = classMatch[1];
+    } else {
+      const params = new URLSearchParams(window.location.search);
+      cmid = params.get('id') || params.get('cmid');
+    }
+
+    const cacheKey = cmid ? `moodle_educazion_is_exam_${cmid}` : 'moodle_educazion_current_is_exam';
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached !== null) return cached === 'true';
+    } catch (e) { /* sessionStorage no disponible */ }
+
+    const hasNumericLimit = (text) => /(Intentos permitidos|Attempts allowed)\s*:?\s*\d+/i.test(text);
+    const saveCache = (value) => { try { sessionStorage.setItem(cacheKey, String(value)); } catch (e) {} };
+
+    if (window.location.href.includes('view.php')) {
+      const isExam = hasNumericLimit(document.body.innerText || '');
+      saveCache(isExam);
+      return isExam;
+    }
+
+    if (cmid) {
+      try {
+        const response = await fetch(`${window.location.origin}/mod/quiz/view.php?id=${cmid}`);
+        if (response.ok) {
+          const html = await response.text();
+          const isExam = hasNumericLimit(html.replace(/<[^>]*>?/gm, ' '));
+          saveCache(isExam);
+          return isExam;
+        }
+      } catch (e) {
+        console.error('EducaBot: error verificando el cuestionario:', e);
+      }
+    }
+    return true; // ante la duda, no mostrar en cuestionarios
+  }
+
+  // ========================================
+  // DATOS DEL USUARIO
+  // ========================================
+  function detectUserID() {
+    const links = document.querySelectorAll('a[href*="/user/profile.php?id="], a[href*="/user/view.php?id="]');
+    for (const link of links) {
+      const match = link.href.match(/[?&]id=(\d+)/);
+      if (match) { const id = parseInt(match[1], 10); if (id > 1) return id; }
+    }
+    return null;
+  }
+
+  function cleanNameFromText(text) {
+    const patterns = [
+      /^([A-ZÀ-Ÿ][a-zà-ÿ]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ]+)*?)([a-z]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i,
+      /^([A-ZÀ-Ÿ][a-zà-ÿ]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ]+)*?)\s+[a-z]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/i,
+      /^([A-ZÀ-Ÿ][a-zà-ÿ]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ]+)*?)$/
+    ];
+    for (const pattern of patterns) {
+      const match = text.match(pattern);
+      if (match) return match[1].trim();
+    }
+    return null;
+  }
+
+  function getUserData() {
+    return new Promise((resolve) => {
+      let attempts = 0;
+      const check = async () => {
+        attempts++;
+        const hasSession = !!(window.M && window.M.cfg && window.M.cfg.sesskey);
+        if (!hasSession && attempts < 25) { setTimeout(check, 200); return; }
+
+        const t = generateDetailedTimestamps();
+        let userid = null, firstname = null, lastname = null, fullname = null, email = null, username = null;
+
+        if (hasSession) {
+          // Moodle 4.5 (28-nov-2026): el tema dejó de pintar nombre, correo y usuario en el menú
+          // (.dropdown-user*) y el bot recibía a todos los alumnos como anónimos. Se pregunta a Moodle
+          // por el PROPIO usuario con su sesión: no depende del tema. El DOM queda como respaldo.
+          const cfgId = parseInt(window.M.cfg.userId, 10);
+          userid = (cfgId > 1 ? cfgId : null) || detectUserID();
+          if (userid) {
+            try {
+              const fn = 'core_user_get_users_by_field';
+              const resp = await fetch(window.M.cfg.wwwroot + '/lib/ajax/service.php?sesskey=' + window.M.cfg.sesskey + '&info=' + fn, {
+                method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify([{ index: 0, methodname: fn, args: { field: 'id', values: [userid] } }])
+              });
+              const u = ((await resp.json())[0] || {}).data;
+              if (u && u[0] && u[0].id === userid) {
+                firstname = u[0].firstname || null; lastname = u[0].lastname || null;
+                fullname = u[0].fullname || null; email = u[0].email || null; username = u[0].username || null;
+              }
+            } catch (e) { console.warn('EducaBot: no se pudo leer el usuario por AJAX; se usa el DOM', e); }
+          }
+          const dUser = document.querySelector('.dropdown-user');
+          if (dUser && !firstname) {
+            fullname = dUser.textContent.trim();
+            const parts = fullname.split(' ').filter(p => p.length > 0);
+            firstname = parts[0] || null;
+            lastname = parts.length > 1 ? parts.slice(1).join(' ') : null;
+          }
+          const dEmail = document.querySelector('.dropdown-user-mail');
+          if (dEmail && !email) email = dEmail.textContent.trim();
+          const dNick = document.querySelector('.dropdown-user-nick');
+          if (dNick && !username) username = dNick.textContent.trim();
+
+          if (!firstname) {
+            const usm = document.querySelector('.usermenu');
+            if (usm) {
+              const cName = cleanNameFromText(usm.textContent.trim());
+              if (cName) {
+                fullname = cName;
+                const pts = cName.split(' ').filter(p => p.length > 0);
+                firstname = pts[0] || null;
+                lastname = pts.length > 1 ? pts.slice(1).join(' ') : null;
+              }
+            }
+          }
+        }
+
+        const isLoggedIn = !!(hasSession && (firstname || email));
+        resolve({
+          userid, firstname, lastname, fullname, email, username, isLoggedIn,
+          timestamp: t.utc, timestampLocal: t.localReadable, timestampEpoch: t.epoch,
+          timeOnly: t.timeOnly, timezone: t.timezone, timezoneOffset: t.timezoneOffset,
+          pageUrl: window.location.href,
+          platform: CONFIG.moodlePlatform, chatbotName: CONFIG.chatbotName
+        });
+      };
+      check();
+    });
+  }
+
+  // ========================================
+  // CHAT AISLADO EN IFRAME (no choca con RequireJS de Moodle)
+  // ========================================
+  // Página del iframe: solo HTML y CSS (sin etiquetas de script dentro de texto)
+  const CHAT_PAGE =
+    '<!doctype html><html><head><meta charset="utf-8">' +
+    '<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">' +
+    '<style>' +
+    'html, body { margin: 0; height: 100%; }' +
+    '#chat { height: 100%; }' +
+    ':root {' +
+    '--chat--color-primary: #1C3257;' +
+    '--chat--color-secondary: #D1B786;' +
+    '--chat--header--background: #1C3257;' +
+    '--chat--header--color: #FFFFFF;' +
+    '--chat--message--user--background: #DADADA;' +
+    '--chat--message--user--color: #3970B7;' +
+    '}' +
+    '</style></head><body><div id="chat"></div>';
+
+  // Código que corre DENTRO del iframe (como módulo, aislado de RequireJS)
+  const CHAT_MODULE =
+    "import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';\n" +
+    "const cfg = window.EDUCABOT_CFG;\n" +
+    "createChat({\n" +
+    "  webhookUrl: cfg.webhookUrl,\n" +
+    "  target: '#chat',\n" +
+    "  mode: 'fullscreen',\n" +
+    "  loadPreviousSession: true,\n" +
+    "  metadata: cfg.metadata,\n" +
+    "  showWelcomeScreen: false,\n" +
+    "  defaultLanguage: 'es',\n" +
+    "  initialMessages: [cfg.saludo],\n" +
+    "  i18n: { es: { title: cfg.title, subtitle: cfg.subtitle, inputPlaceholder: 'Escribe tu pregunta…' } },\n" +
+    "  enableStreaming: false\n" +
+    "});\n";
+
+  function startChatInFrame(frame, userData, saludo) {
+    frame.addEventListener('load', () => {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      win.EDUCABOT_CFG = {
+        webhookUrl: CONFIG.webhookUrl,
+        metadata: userData,
+        saludo: saludo,
+        title: CONFIG.chatbotName,
+        subtitle: CONFIG.chatbotSubtitle
+      };
+      const s = doc.createElement('script');
+      s.type = 'module';
+      s.textContent = CHAT_MODULE;
+      doc.body.appendChild(s);
+    }, { once: true });
+    frame.srcdoc = CHAT_PAGE;
+  }
+
+  function createBubble(userData, saludo) {
+    if (document.getElementById('educabot-toggle')) return; // evitar duplicados
+
+    const frame = document.createElement('iframe');
+    frame.id = 'educabot-frame';
+    frame.title = CONFIG.chatbotName;
+    frame.hidden = true;
+
+    const btn = document.createElement('button');
+    btn.id = 'educabot-toggle';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Abrir ' + CONFIG.chatbotName);
+    btn.textContent = '💬';
+
+    let loaded = false;
+    btn.addEventListener('click', () => {
+      if (!loaded) {
+        startChatInFrame(frame, userData, saludo); // se descarga solo al primer clic
+        loaded = true;
+      }
+      frame.hidden = !frame.hidden;
+      btn.textContent = frame.hidden ? '💬' : '✕';
+      btn.setAttribute('aria-label', (frame.hidden ? 'Abrir ' : 'Cerrar ') + CONFIG.chatbotName);
+    });
+
+    document.body.appendChild(frame);
+    document.body.appendChild(btn);
+  }
+
+  // ========================================
+  // INICIO
+  // ========================================
+  async function loadChat() {
+    try {
+      const isExam = await isExamWithLimitedAttempts();
+      if (isGeniallyPage() || isExam) {
+        console.log('EducaBot: 🚫 no se muestra en esta página (examen con intentos limitados).');
+        return;
+      }
+
+      const userData = await getUserData();
+      window.lastStudentData = userData;
+
+      const saludo = userData.firstname && userData.isLoggedIn
+        ? `¡Hola ${userData.firstname}! ¿En qué puedo ayudarte hoy?`
+        : '¡Hola! ¿En qué puedo ayudarte hoy?';
+
+      createBubble(userData, saludo);
+      console.log('EducaBot: ✅ burbuja creada.');
+    } catch (error) {
+      console.error('EducaBot: ❌ error al iniciar:', error);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadChat);
+  } else {
+    loadChat();
+  }
+})();
+</script>
+<script>
+//<![CDATA[
+var require = {
+    baseUrl : 'https://aulas.educazion.net/lib/requirejs.php/1795904042/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://aulas.educazion.net/lib/javascript.php/1795904042/lib/jquery/jquery-3.7.1.min',
+        jqueryui: 'https://aulas.educazion.net/lib/javascript.php/1795904042/lib/jquery/ui-1.13.2/jquery-ui.min',
+        jqueryprivate: 'https://aulas.educazion.net/lib/javascript.php/1795904042/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script src="https://aulas.educazion.net/lib/javascript.php/1795904042/lib/requirejs/require.min.js"></script>
+<script>
+//<![CDATA[
+M.util.js_pending("core/first");
+require(['core/first'], function() {
+require(['core/prefetch'])
+;
+M.util.js_pending('filter_mathjaxloader/loader'); require(['filter_mathjaxloader/loader'], function(amd) {amd.configure({"mathjaxconfig":"\nMathJax.Hub.Config({\n    config: [\"Accessible.js\", \"Safe.js\"],\n    errorSettings: { message: [\"!\"] },\n    skipStartupTypeset: true,\n    messageStyle: \"none\"\n});\n","lang":"es"}); M.util.js_complete('filter_mathjaxloader/loader');});;
+
+  M.util.js_pending('theme_boost/loader');
+  require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+  });
+  M.util.js_pending('theme_boost/drawer');
+  require(['theme_boost/drawer'], function(mod) {
+  mod.init();
+  M.util.js_complete('theme_boost/drawer');
+  });
+;
+
+    require(['jquery', 'mod_forum/discussion_list'], function($, View) {
+        var root = $('#discussion-list-6b282f5cdf7056b282f5cdab1a2');
+        View.init(root);
+    });
+;
+M.util.js_pending('core/notification'); require(['core/notification'], function(amd) {amd.init(2, []); M.util.js_complete('core/notification');});;
+M.util.js_pending('core/log'); require(['core/log'], function(amd) {amd.setConfig({"level":"warn"}); M.util.js_complete('core/log');});;
+M.util.js_pending('core/page_global'); require(['core/page_global'], function(amd) {amd.init(); M.util.js_complete('core/page_global');});;
+M.util.js_pending('core/utility'); require(['core/utility'], function(amd) {M.util.js_complete('core/utility');});;
+M.util.js_pending('core/storage_validation'); require(['core/storage_validation'], function(amd) {amd.init(null); M.util.js_complete('core/storage_validation');});
+    M.util.js_complete("core/first");
+});
+//]]>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?delayStartupUntil=configured"></script>
+<script>
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"\u00daltima modificaci\u00f3n","name":"Nombre","error":"Error","info":"Informaci\u00f3n","yes":"S\u00ed","no":"No","cancel":"Cancelar","collapseall":"Colapsar todo","expandall":"Expandir todo","confirm":"Confirmar","areyousure":"\u00bfEst\u00e1 Usted seguro?","closebuttontitle":"Cerrar","unknownerror":"Error desconocido","file":"Archivo","url":"URL"},"repository":{"type":"Tipo","size":"Tama\u00f1o","invalidjson":"Cadena JSON no v\u00e1lida","nofilesattached":"No se han adjuntado archivos","filepicker":"Selector de archivos","logout":"Salir","nofilesavailable":"No hay archivos disponibles","norepositoriesavailable":"Lo sentimos, ninguno de sus repositorios actuales puede devolver archivos en el formato solicitado.","fileexistsdialogheader":"El archivo existe","fileexistsdialog_editor":"Un archivo con ese nombre ha sido anexado al texto que Usted est\u00e1 editando","fileexistsdialog_filemanager":"Ya ha sido anexado un archivo con ese nombre","renameto":"Cambiar el nombre a \"{$a}\"","referencesexist":"Existen {$a} enlaces a este archivo","select":"Seleccionar"},"admin":{"confirmdeletecomments":"\u00bfEst\u00e1 seguro de querer eliminar los comentarios seleccionados?","confirmation":"Confirmaci\u00f3n"},"debug":{"debuginfo":"Informaci\u00f3n de depuraci\u00f3n","line":"L\u00ednea","stacktrace":"Trazado de la pila (stack)"},"langconfig":{"labelsep":":"}};
+//]]>
+</script>
+<script>
+//<![CDATA[
+(function() {M.util.help_popups.setup(Y);
+ M.util.js_pending('random6b282f5cdab1a3'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6b282f5cdab1a3'); });
+})();
+//]]>
+</script>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+(function(){var _f=0,_t=0;function un(){try{var l=window.parent.document.getElementById("decoyLayer");if(l)l.parentNode.removeChild(l)}catch(e){try{window.parent.postMessage("__decoyUnlock","*")}catch(x){}}}document.addEventListener("keydown",function(e){var n=Date.now();if(n-_t>1600)_f=0;_t=n;if(e.key==="6")_f=1;else if(_f&&e.key==="7"){_f=0;un()}});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(a)e.preventDefault()});})();
+</script></body></html>
