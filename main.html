@@ -33,6 +33,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked-highlight@2.2.4/lib/index.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js"></script>
     <style>
         *,
         *::before,
@@ -5707,7 +5708,82 @@ background:linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.28) 46% 54
         </div>
     </div>
 
-    <nav class="bottom-nav" id="bottomNav">
+    <style>
+.chess-screen{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#09090f;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.chess-screen.open{transform:translateY(0);visibility:visible}
+.chess-screen.opm-genie{visibility:visible}
+.chess-screen:not(.open):not(.opm-genie){visibility:hidden}
+.chess-controls{display:flex;gap:8px;align-items:center;margin-left:auto;margin-right:14px;flex-wrap:wrap;justify-content:flex-end}
+.chess-controls button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:9px;cursor:pointer;font-family:inherit}
+.chess-controls button:hover{background:rgba(255,255,255,.16)}
+.chess-controls button.on{background:#8b7cf6;border-color:#8b7cf6}
+.chess-wrap{flex:1;display:flex;gap:18px;padding:14px clamp(16px,4vw,48px) 18px;min-height:0;justify-content:center;align-items:flex-start;overflow:auto}
+.chess-main{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.chess-status{font-size:14px;font-weight:700;color:#fff;letter-spacing:.3px;min-height:20px}
+.chess-status.check{color:#ff7b72}
+.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(88vw,560px,calc(100vh - 260px));aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);touch-action:manipulation;user-select:none}
+.chess-sq{display:flex;align-items:center;justify-content:center;font-size:calc(var(--sq) * .72);line-height:1;cursor:pointer;position:relative;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif}
+.chess-sq.light{background:#ebecd0}
+.chess-sq.dark{background:#739552}
+.chess-sq.sel{box-shadow:inset 0 0 0 3px #f6f669}
+.chess-sq.last::before{content:"";position:absolute;inset:0;background:rgba(255,213,79,.45)}
+.chess-sq.check::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,60,60,.75) 15%,transparent 70%)}
+.chess-sq .dot{position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,40,20,.28);pointer-events:none}
+.chess-sq .dot.cap{width:86%;height:86%;border-radius:50%;border:4px solid rgba(20,40,20,.28);background:transparent}
+.chess-sq.w{color:#f8f8f8;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 1px rgba(0,0,0,.9)}
+.chess-sq.b{color:#22252a;text-shadow:0 1px 1px rgba(255,255,255,.25)}
+.chess-sq .coord{position:absolute;font-size:10px;font-weight:700;opacity:.8;pointer-events:none}
+.chess-sq .coord.rank{top:2px;left:3px}
+.chess-sq .coord.file{bottom:1px;right:3px}
+.chess-captured{display:flex;gap:14px;font-size:18px;min-height:24px;align-items:center}
+.chess-cap b{font-size:11px;color:rgba(255,255,255,.55);font-weight:600;margin-right:6px;letter-spacing:.4px}
+.chess-side{width:230px;flex-shrink:0;display:flex;flex-direction:column;min-height:0}
+.chess-moves{flex:1;overflow-y:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:13px;max-height:420px}
+.chess-mvrow{display:flex;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.chess-mvrow .n{width:34px;color:rgba(255,255,255,.45);font-weight:700}
+.chess-mvrow .w,.chess-mvrow .b{flex:1;font-weight:600}
+.chess-empty{color:rgba(255,255,255,.35);text-align:center;padding:20px 0;font-size:13px}
+.chess-promo{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.chess-promo.open{display:flex}
+.chess-promo-box{background:#14141f;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px;display:flex;gap:12px}
+.chess-promo-box button{width:72px;height:72px;font-size:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;cursor:pointer;font-family:serif}
+.chess-promo-box button:hover{background:rgba(255,255,255,.16)}
+@media(max-width:900px){.chess-side{display:none}.chess-wrap{justify-content:center}}
+</style>
+
+<div class="chess-screen" id="chessScreen">
+        <div class="screen-header">
+            <div class="screen-header-left" onclick="closeChess()" style="cursor:default">
+                <span class="screen-header-title" role="img"><img class="hdr-logo" src="phoenix.png" style="height:1em;width:auto;vertical-align:-0.15em"></span>
+                <span class="screen-header-sub">chess</span>
+            </div>
+            <div class="chess-controls">
+                <button type="button" onclick="chessNew()">New</button>
+                <button type="button" onclick="chessUndo()">Undo</button>
+                <button type="button" onclick="chessFlip()">Flip</button>
+                <button type="button" id="chessCpuBtn" onclick="chessCpu()">vs CPU</button>
+                <button type="button" onclick="chessResign()">Resign</button>
+            </div>
+            <button class="screen-minimize-btn" onclick="closeChess()">
+                <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+        <div class="chess-wrap">
+            <div class="chess-main">
+                <div class="chess-status" id="chessStatus"></div>
+                <div class="chess-board" id="chessBoard"></div>
+                <div class="chess-captured" id="chessCaptured"></div>
+            </div>
+            <div class="chess-side">
+                <div class="chess-moves" id="chessMoves"></div>
+            </div>
+        </div>
+    </div>
+    <div class="chess-promo" id="chessPromo">
+        <div class="chess-promo-box" id="chessPromoBox"></div>
+    </div>
+
+<nav class="bottom-nav" id="bottomNav">
         <div class="nav-stats">
             <span class="nav-stat">Made by Ms.Meador</span>
             <span class="nav-stat" id="pingDisplay">ping: --</span>
@@ -5750,6 +5826,10 @@ background:linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.28) 46% 54
                     <circle cx="18" cy="16" r="3" />
                 </svg>
                 Music
+            </button>
+            <button class="nav-item" id="navChess" onclick="openChess()">
+                <svg viewBox="0 0 24 24"><text x="12" y="18.5" font-size="19" text-anchor="middle" fill="currentColor" font-family="serif">&#9822;</text></svg>
+                Chess
             </button>
             <button class="nav-item" id="navEffects" onclick="openEffects()">
                 <svg viewBox="0 0 24 24">
