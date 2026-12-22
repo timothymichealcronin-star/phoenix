@@ -188,7 +188,7 @@ let _chessG=null,_chessSel=null,_chessFlipped=!1,_chessCpu=!1,_chessPromo=null,_
 function _chessPieceGlyph(t,c){return _CHESS_GLYPH[c==="w"?t:t.toUpperCase()]}
 function _chessShow(){const s=document.getElementById("chessScreen");s&&(s.classList.add("open"),_chessInit())}
 function _chessHide(){document.getElementById("chessScreen")?.classList.remove("open")}
-function openChess(){navigate("https://www.chess.com/play/computer")}
+function openChess(){_opmOpen("chess")}
 function closeChess(){_opmClose("chess")}
 function _chessBuild(){const b=document.getElementById("chessBoard");if(!b)return;_chessCells=[];b.innerHTML="";const fs="abcdefgh";for(let dr=0;dr<8;dr++)for(let df=0;df<8;df++){const d=document.createElement("div");d.className="chess-sq";const ri=_chessFlipped?dr:7-dr,fi=_chessFlipped?7-df:df;d.dataset.sq=fs[fi]+(8-ri);if(df===0){const r=document.createElement("span");r.className="coord rank";r.textContent=8-ri;d.appendChild(r)}if(dr===7){const r=document.createElement("span");r.className="coord file";r.textContent=fs[fi];d.appendChild(r)}d.addEventListener("click",()=>_chessClick(d.dataset.sq));b.appendChild(d),_chessCells.push(d)}}
 function _chessInit(){const b=document.getElementById("chessBoard");if(!b)return;if("undefined"==typeof Chess){b.innerHTML='<div style="color:#fff;padding:40px;font-size:14px">chess engine failed to load — check your connection and refresh</div>';return}if(!_chessG){try{const sv=JSON.parse(localStorage.getItem("chess_state")||"null");if(sv&&sv.fen){_chessG=new Chess(sv.fen);_chessFlipped=!!sv.flipped;_chessCpu=!!sv.cpu;document.getElementById("chessCpuBtn")?.classList.toggle("on",_chessCpu)}}catch(e){}}_chessBuild();_chessG||_chessNew();_chessRender()}
