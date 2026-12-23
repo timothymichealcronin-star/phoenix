@@ -123,7 +123,7 @@ async function _muLoad(){const seq=++_muSeq,el=_muEl("musicList");if(!el)return;
 if(_muView==="liked"){_muList=_muLikes().filter(t=>t.stream||t.yt);_muRender();return}
 if("artist"===_muView){const us=await _muGet("/users/search?query="+encodeURIComponent(_muArtist)+"&limit=5");if(seq!==_muSeq)return;
 let uid="",un=_muArtist.toLowerCase().replace(/[^a-z0-9]/g,"");
-if(us&&us.data&&us.data.length){const u=us.data.find(x=>(x.name||"").toLowerCase()===_muArtist.toLowerCase())||us.data.find(x=>(x.handle||"").toLowerCase()===un)||us.data.find(x=>{const n=(x.name||"").toLowerCase();return n.includes(_muArtist.toLowerCase())||_muArtist.toLowerCase().includes(n)&&n.length>2})||us.data[0];uid=u&&u.id}
+if(us&&us.data&&us.data.length){const u=us.data.find(x=>(x.name||"").toLowerCase()===_muArtist.toLowerCase())||us.data.find(x=>(x.handle||"").toLowerCase()===un);uid=u&&u.id}
 if(uid){const[a,y]=await Promise.all([_muGet("/tracks?user_id="+uid+"&limit=50"),_muYtSearch(_muArtist)]);if(seq!==_muSeq)return;_muList=[...((a&&a.data)||[]).map(_muMap).filter(t=>t.stream&&t.id),...y].slice(0,50);_muRender();return}
 _muView="search";_muQuery=_muArtist;_muArtist=""}
 if("search"===_muView){const[a,y]=await Promise.all([_muGet("/tracks/search?query="+encodeURIComponent(_muQuery)+"&limit=30"),_muYtSearch(_muQuery)]);if(seq!==_muSeq)return;_muList=[...y,...((a&&a.data)||[]).map(_muMap).filter(t=>t.stream&&t.id)].slice(0,50);_muRender();return}
