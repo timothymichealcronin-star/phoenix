@@ -153,6 +153,7 @@ const si=_muEl("musicSearch");let deb=null;
 si&&si.addEventListener("input",()=>{clearTimeout(deb);const q=si.value.trim();deb=setTimeout(()=>{_muView=q?"search":"trending";_muQuery=q;document.querySelectorAll("#musicChips .music-chip").forEach(c=>c.classList.toggle("on","trending"===_muView));_muLoad()},350)});
 _muEl("musicChips")?.addEventListener("click",e=>{const c=e.target.closest(".music-chip");if(!c)return;document.querySelectorAll("#musicChips .music-chip").forEach(x=>x.classList.toggle("on",x===c));_muView=c.dataset.mv;_muQuery="";_muEl("musicSearch")&&(_muEl("musicSearch").value="");_muLoad()});
 _muEl("musicArtists")?.addEventListener("click",e=>{const c=e.target.closest(".music-artist");if(!c)return;_muView="artist";_muArtist=c.dataset.artist;_muQuery="";const si=_muEl("musicSearch");si&&(si.value=_muQuery);document.querySelectorAll("#musicChips .music-chip").forEach(x=>x.classList.remove("on"));_muLoad()});
+{const _ms=_muEl("musicScreen"),_sc=_muEl("musicScroll");if(_ms&&_sc&&!_ms._wh){_ms._wh=1;_ms.addEventListener("wheel",e=>{if(e.target.closest&&e.target.closest(".music-scroll,.music-artists"))return;e.preventDefault();_sc.scrollTop+=e.deltaY},{passive:false})}}
 _muEl("musicList")?.addEventListener("click",e=>{const lb=e.target.closest("[data-like]");if(lb){e.stopPropagation();_muToggleLike(_muList[+lb.dataset.like],lb);return}const r=e.target.closest(".music-row");r&&_muPlay(+r.dataset.i)});
 _muEl("musicPlay")?.addEventListener("click",_muToggle);
 _muEl("musicNext")?.addEventListener("click",()=>_muNext(1));
