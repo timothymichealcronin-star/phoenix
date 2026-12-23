@@ -76,7 +76,7 @@ function openMusic(){_opmOpen("music")}function closeMusic(){_opmClose("music")}
 function _musicShow(){document.getElementById("musicScreen")?.classList.add("open"),_muInit()}
 function _musicHide(){document.getElementById("musicScreen")?.classList.remove("open")}
 const _MU_API="https://discoveryprovider.audius.co/v1";
-let _muList=[],_muIdx=-1,_muAudio=null,_muView="trending",_muSeq=0,_muInitDone=!1,_muCur=null,_muQuery="";
+let _muList=[],_muIdx=-1,_muAudio=null,_muView="trending",_muSeq=0,_muInitDone=!1,_muCur=null,_muQuery="",_muArtist="";
 const _muEl=id=>document.getElementById(id);
 const _muFmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const _muPlays=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":""+n;
@@ -121,6 +121,11 @@ const all=new Uint8Array(total);let o=0;for(let i=0;i<n;i++){all.set(new Uint8Ar
 return URL.createObjectURL(new Blob([all],{type:mime||"audio/webm"}))}catch(e){return""}}
 async function _muLoad(){const seq=++_muSeq,el=_muEl("musicList");if(!el)return;el.innerHTML='<div class="music-empty">loading…</div>';
 if(_muView==="liked"){_muList=_muLikes().filter(t=>t.stream||t.yt);_muRender();return}
+if("artist"===_muView){const us=await _muGet("/users/search?query="+encodeURIComponent(_muArtist)+"&limit=5");if(seq!==_muSeq)return;
+let uid="",un=_muArtist.toLowerCase().replace(/[^a-z0-9]/g,"");
+if(us&&us.data&&us.data.length){const u=us.data.find(x=>(x.name||"").toLowerCase()===_muArtist.toLowerCase())||us.data.find(x=>(x.handle||"").toLowerCase()===un)||us.data.find(x=>{const n=(x.name||"").toLowerCase();return n.includes(_muArtist.toLowerCase())||_muArtist.toLowerCase().includes(n)&&n.length>2})||us.data[0];uid=u&&u.id}
+if(uid){const[a,y]=await Promise.all([_muGet("/tracks?user_id="+uid+"&limit=50"),_muYtSearch(_muArtist)]);if(seq!==_muSeq)return;_muList=[...((a&&a.data)||[]).map(_muMap).filter(t=>t.stream&&t.id),...y].slice(0,50);_muRender();return}
+_muView="search";_muQuery=_muArtist;_muArtist=""}
 if("search"===_muView){const[a,y]=await Promise.all([_muGet("/tracks/search?query="+encodeURIComponent(_muQuery)+"&limit=30"),_muYtSearch(_muQuery)]);if(seq!==_muSeq)return;_muList=[...y,...((a&&a.data)||[]).map(_muMap).filter(t=>t.stream&&t.id)].slice(0,50);_muRender();return}
 const d=await _muGet("/tracks/trending?time=week&limit=40");
 if(seq!==_muSeq)return;_muList=((d&&d.data)||[]).map(_muMap).filter(t=>t.stream&&t.id);_muRender()}
@@ -147,7 +152,7 @@ function _muInit(){if(_muInitDone)return;_muInitDone=!0;
 const si=_muEl("musicSearch");let deb=null;
 si&&si.addEventListener("input",()=>{clearTimeout(deb);const q=si.value.trim();deb=setTimeout(()=>{_muView=q?"search":"trending";_muQuery=q;document.querySelectorAll("#musicChips .music-chip").forEach(c=>c.classList.toggle("on","trending"===_muView));_muLoad()},350)});
 _muEl("musicChips")?.addEventListener("click",e=>{const c=e.target.closest(".music-chip");if(!c)return;document.querySelectorAll("#musicChips .music-chip").forEach(x=>x.classList.toggle("on",x===c));_muView=c.dataset.mv;_muQuery="";_muEl("musicSearch")&&(_muEl("musicSearch").value="");_muLoad()});
-_muEl("musicArtists")?.addEventListener("click",e=>{const c=e.target.closest(".music-artist");if(!c)return;_muView="search";_muQuery=c.dataset.artist;const si=_muEl("musicSearch");si&&(si.value=_muQuery);document.querySelectorAll("#musicChips .music-chip").forEach(x=>x.classList.remove("on"));_muLoad()});
+_muEl("musicArtists")?.addEventListener("click",e=>{const c=e.target.closest(".music-artist");if(!c)return;_muView="artist";_muArtist=c.dataset.artist;_muQuery="";const si=_muEl("musicSearch");si&&(si.value=_muQuery);document.querySelectorAll("#musicChips .music-chip").forEach(x=>x.classList.remove("on"));_muLoad()});
 _muEl("musicList")?.addEventListener("click",e=>{const lb=e.target.closest("[data-like]");if(lb){e.stopPropagation();_muToggleLike(_muList[+lb.dataset.like],lb);return}const r=e.target.closest(".music-row");r&&_muPlay(+r.dataset.i)});
 _muEl("musicPlay")?.addEventListener("click",_muToggle);
 _muEl("musicNext")?.addEventListener("click",()=>_muNext(1));
