@@ -212,7 +212,7 @@ document.getElementById("chessPromo")?.addEventListener("click",e=>{if(e.target.
 
 
 /* ===== suggest ===== */
-const _SUGGEST_EMAIL="";
+const _SUGGEST_EMAIL="timothy.micheal.cronin@gmail.com";
 function _suggestShow(){document.getElementById("suggestScreen")?.classList.add("open")}
 function _suggestHide(){document.getElementById("suggestScreen")?.classList.remove("open")}
 function openSuggest(){_opmOpen("suggest")}
