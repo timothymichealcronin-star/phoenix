@@ -5557,8 +5557,7 @@ background:linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.28) 46% 54
 .music-screen.opm-genie{visibility:visible}
 .music-screen:not(.open):not(.opm-genie){visibility:hidden}
 .music-chips{display:flex;gap:8px;padding:12px clamp(20px,4vw,44px) 0;flex-shrink:0}
-        .music-screen{background:rgba(9,9,15,.93);backdrop-filter:blur(10px)}
-        .music-artists{padding-top:0;flex-wrap:wrap;max-height:84px;overflow-y:auto;scrollbar-width:thin}
+        .music-artists{padding-top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.music-artists::-webkit-scrollbar{display:none}
 .music-artist{background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-weight:500}
 .music-artist:hover{background:rgba(255,255,255,.12);color:#fff}
 .music-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);border-radius:999px;padding:7px 16px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
@@ -5616,107 +5615,76 @@ background:linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.28) 46% 54
             <button class="music-chip on" data-mv="trending" type="button">Trending</button>
             <button class="music-chip" data-mv="liked" type="button">Liked</button>
         </div>
-                    <button class="music-chip music-artist" type="button" data-artist="Taylor Swift">Taylor Swift</button>
-            <button class="music-chip music-artist" type="button" data-artist="Ed Sheeran">Ed Sheeran</button>
-            <button class="music-chip music-artist" type="button" data-artist="Adele">Adele</button>
+        <div class="music-chips music-artists" id="musicArtists">
+            <button class="music-chip music-artist" type="button" data-artist="SZA">SZA</button>
+            <button class="music-chip music-artist" type="button" data-artist="Kendrick Lamar">Kendrick Lamar</button>
+            <button class="music-chip music-artist" type="button" data-artist="Drake">Drake</button>
+            <button class="music-chip music-artist" type="button" data-artist="Eminem">Eminem</button>
+            <button class="music-chip music-artist" type="button" data-artist="Mariah Carey">Mariah Carey</button>
+            <button class="music-chip music-artist" type="button" data-artist="Malcolm Todd">Malcolm Todd</button>
             <button class="music-chip music-artist" type="button" data-artist="The Weeknd">The Weeknd</button>
+            <button class="music-chip music-artist" type="button" data-artist="Taylor Swift">Taylor Swift</button>
             <button class="music-chip music-artist" type="button" data-artist="Billie Eilish">Billie Eilish</button>
-            <button class="music-chip music-artist" type="button" data-artist="Dua Lipa">Dua Lipa</button>
-            <button class="music-chip music-artist" type="button" data-artist="Ariana Grande">Ariana Grande</button>
-            <button class="music-chip music-artist" type="button" data-artist="Selena Gomez">Selena Gomez</button>
-            <button class="music-chip music-artist" type="button" data-artist="Justin Bieber">Justin Bieber</button>
-            <button class="music-chip music-artist" type="button" data-artist="Shawn Mendes">Shawn Mendes</button>
-            <button class="music-chip music-artist" type="button" data-artist="Harry Styles">Harry Styles</button>
-            <button class="music-chip music-artist" type="button" data-artist="Bruno Mars">Bruno Mars</button>
-            <button class="music-chip music-artist" type="button" data-artist="Lady Gaga">Lady Gaga</button>
-            <button class="music-chip music-artist" type="button" data-artist="Miley Cyrus">Miley Cyrus</button>
             <button class="music-chip music-artist" type="button" data-artist="Post Malone">Post Malone</button>
+            <button class="music-chip music-artist" type="button" data-artist="Bad Bunny">Bad Bunny</button>
             <button class="music-chip music-artist" type="button" data-artist="Doja Cat">Doja Cat</button>
             <button class="music-chip music-artist" type="button" data-artist="Cardi B">Cardi B</button>
             <button class="music-chip music-artist" type="button" data-artist="Nicki Minaj">Nicki Minaj</button>
-            <button class="music-chip music-artist" type="button" data-artist="Beyoncé">Beyoncé</button>
             <button class="music-chip music-artist" type="button" data-artist="Rihanna">Rihanna</button>
-            <button class="music-chip music-artist" type="button" data-artist="Drake">Drake</button>
-            <button class="music-chip music-artist" type="button" data-artist="Kendrick Lamar">Kendrick Lamar</button>
-            <button class="music-chip music-artist" type="button" data-artist="J. Cole">J. Cole</button>
-            <button class="music-chip music-artist" type="button" data-artist="Travis Scott">Travis Scott</button>
-            <button class="music-chip music-artist" type="button" data-artist="Future">Future</button>
-            <button class="music-chip music-artist" type="button" data-artist="Lil Baby">Lil Baby</button>
-            <button class="music-chip music-artist" type="button" data-artist="Gunna">Gunna</button>
-            <button class="music-chip music-artist" type="button" data-artist="Young Thug">Young Thug</button>
+            <button class="music-chip music-artist" type="button" data-artist="Beyoncé">Beyoncé</button>
+            <button class="music-chip music-artist" type="button" data-artist="Justin Bieber">Justin Bieber</button>
+            <button class="music-chip music-artist" type="button" data-artist="Ed Sheeran">Ed Sheeran</button>
+            <button class="music-chip music-artist" type="button" data-artist="Imagine Dragons">Imagine Dragons</button>
+            <button class="music-chip music-artist" type="button" data-artist="Linkin Park">Linkin Park</button>
+            <button class="music-chip music-artist" type="button" data-artist="Twenty One Pilots">Twenty One Pilots</button>
+            <button class="music-chip music-artist" type="button" data-artist="NF">NF</button>
+            <button class="music-chip music-artist" type="button" data-artist="Juice WRLD">Juice WRLD</button>
+            <button class="music-chip music-artist" type="button" data-artist="Lil Nas X">Lil Nas X</button>
+            <button class="music-chip music-artist" type="button" data-artist="Harry Styles">Harry Styles</button>
+            <button class="music-chip music-artist" type="button" data-artist="Dua Lipa">Dua Lipa</button>
             <button class="music-chip music-artist" type="button" data-artist="Playboi Carti">Playboi Carti</button>
-            <button class="music-chip music-artist" type="button" data-artist="Lil Uzi Vert">Lil Uzi Vert</button>
-            <button class="music-chip music-artist" type="button" data-artist="21 Savage">21 Savage</button>
+            <button class="music-chip music-artist" type="button" data-artist="Young Thug">Young Thug</button>
+            <button class="music-chip music-artist" type="button" data-artist="Future">Future</button>
             <button class="music-chip music-artist" type="button" data-artist="Metro Boomin">Metro Boomin</button>
             <button class="music-chip music-artist" type="button" data-artist="Kanye West">Kanye West</button>
-            <button class="music-chip music-artist" type="button" data-artist="JAY-Z">JAY-Z</button>
-            <button class="music-chip music-artist" type="button" data-artist="Eminem">Eminem</button>
-            <button class="music-chip music-artist" type="button" data-artist="Lil Wayne">Lil Wayne</button>
-            <button class="music-chip music-artist" type="button" data-artist="Megan Thee Stallion">Megan Thee Stallion</button>
+            <button class="music-chip music-artist" type="button" data-artist="Jay-Z">Jay-Z</button>
+            <button class="music-chip music-artist" type="button" data-artist="Nas">Nas</button>
+            <button class="music-chip music-artist" type="button" data-artist="Tupac">Tupac</button>
+            <button class="music-chip music-artist" type="button" data-artist="Notorious B.I.G.">Notorious B.I.G.</button>
+            <button class="music-chip music-artist" type="button" data-artist="21 Savage">21 Savage</button>
+            <button class="music-chip music-artist" type="button" data-artist="Migos">Migos</button>
+            <button class="music-chip music-artist" type="button" data-artist="Lil Baby">Lil Baby</button>
+            <button class="music-chip music-artist" type="button" data-artist="Rod Wave">Rod Wave</button>
+            <button class="music-chip music-artist" type="button" data-artist="Bryson Tiller">Bryson Tiller</button>
+            <button class="music-chip music-artist" type="button" data-artist="Summer Walker">Summer Walker</button>
+            <button class="music-chip music-artist" type="button" data-artist="Frank Ocean">Frank Ocean</button>
+            <button class="music-chip music-artist" type="button" data-artist="Childish Gambino">Childish Gambino</button>
+            <button class="music-chip music-artist" type="button" data-artist="Bruno Mars">Bruno Mars</button>
+            <button class="music-chip music-artist" type="button" data-artist="Ariana Grande">Ariana Grande</button>
+            <button class="music-chip music-artist" type="button" data-artist="Selena Gomez">Selena Gomez</button>
+            <button class="music-chip music-artist" type="button" data-artist="Shawn Mendes">Shawn Mendes</button>
+            <button class="music-chip music-artist" type="button" data-artist="Lewis Capaldi">Lewis Capaldi</button>
+            <button class="music-chip music-artist" type="button" data-artist="Sam Smith">Sam Smith</button>
+            <button class="music-chip music-artist" type="button" data-artist="Coldplay">Coldplay</button>
+            <button class="music-chip music-artist" type="button" data-artist="Maroon 5">Maroon 5</button>
+            <button class="music-chip music-artist" type="button" data-artist="OneRepublic">OneRepublic</button>
+            <button class="music-chip music-artist" type="button" data-artist="Portugal. The Man">Portugal. The Man</button>
+            <button class="music-chip music-artist" type="button" data-artist="Cage the Elephant">Cage the Elephant</button>
+            <button class="music-chip music-artist" type="button" data-artist="Panic! At The Disco">Panic! At The Disco</button>
+            <button class="music-chip music-artist" type="button" data-artist="A Boogie Wit Da Hoodie">A Boogie Wit Da Hoodie</button>
+            <button class="music-chip music-artist" type="button" data-artist="Gunna">Gunna</button>
+            <button class="music-chip music-artist" type="button" data-artist="Lil Durk">Lil Durk</button>
+            <button class="music-chip music-artist" type="button" data-artist="King Von">King Von</button>
+            <button class="music-chip music-artist" type="button" data-artist="NBA YoungBoy">NBA YoungBoy</button>
             <button class="music-chip music-artist" type="button" data-artist="DaBaby">DaBaby</button>
             <button class="music-chip music-artist" type="button" data-artist="Pop Smoke">Pop Smoke</button>
             <button class="music-chip music-artist" type="button" data-artist="Lil Tjay">Lil Tjay</button>
-            <button class="music-chip music-artist" type="button" data-artist="King Von">King Von</button>
-            <button class="music-chip music-artist" type="button" data-artist="NBA YoungBoy">NBA YoungBoy</button>
-            <button class="music-chip music-artist" type="button" data-artist="SZA">SZA</button>
-            <button class="music-chip music-artist" type="button" data-artist="Frank Ocean">Frank Ocean</button>
-            <button class="music-chip music-artist" type="button" data-artist="Brent Faiyaz">Brent Faiyaz</button>
-            <button class="music-chip music-artist" type="button" data-artist="Giveon">Giveon</button>
-            <button class="music-chip music-artist" type="button" data-artist="Daniel Caesar">Daniel Caesar</button>
-            <button class="music-chip music-artist" type="button" data-artist="PARTYNEXTDOOR">PARTYNEXTDOOR</button>
-            <button class="music-chip music-artist" type="button" data-artist="Summer Walker">Summer Walker</button>
-            <button class="music-chip music-artist" type="button" data-artist="H.E.R.">H.E.R.</button>
-            <button class="music-chip music-artist" type="button" data-artist="Jhene Aiko">Jhene Aiko</button>
-            <button class="music-chip music-artist" type="button" data-artist="Miguel">Miguel</button>
-            <button class="music-chip music-artist" type="button" data-artist="Chris Brown">Chris Brown</button>
-            <button class="music-chip music-artist" type="button" data-artist="Ty Dolla $ign">Ty Dolla $ign</button>
-            <button class="music-chip music-artist" type="button" data-artist="Steve Lacy">Steve Lacy</button>
-            <button class="music-chip music-artist" type="button" data-artist="Kali Uchis">Kali Uchis</button>
-            <button class="music-chip music-artist" type="button" data-artist="Bad Bunny">Bad Bunny</button>
-            <button class="music-chip music-artist" type="button" data-artist="J Balvin">J Balvin</button>
-            <button class="music-chip music-artist" type="button" data-artist="Maluma">Maluma</button>
-            <button class="music-chip music-artist" type="button" data-artist="Ozuna">Ozuna</button>
-            <button class="music-chip music-artist" type="button" data-artist="Nicky Jam">Nicky Jam</button>
-            <button class="music-chip music-artist" type="button" data-artist="Romeo Santos">Romeo Santos</button>
-            <button class="music-chip music-artist" type="button" data-artist="Anuel AA">Anuel AA</button>
-            <button class="music-chip music-artist" type="button" data-artist="Rauw Alejandro">Rauw Alejandro</button>
-            <button class="music-chip music-artist" type="button" data-artist="Karol G">Karol G</button>
-            <button class="music-chip music-artist" type="button" data-artist="Shakira">Shakira</button>
-            <button class="music-chip music-artist" type="button" data-artist="Anitta">Anitta</button>
-            <button class="music-chip music-artist" type="button" data-artist="Peso Pluma">Peso Pluma</button>
-            <button class="music-chip music-artist" type="button" data-artist="Natanael Cano">Natanael Cano</button>
-            <button class="music-chip music-artist" type="button" data-artist="Junior H">Junior H</button>
-            <button class="music-chip music-artist" type="button" data-artist="Mora">Mora</button>
-            <button class="music-chip music-artist" type="button" data-artist="BTS">BTS</button>
-            <button class="music-chip music-artist" type="button" data-artist="BLACKPINK">BLACKPINK</button>
-            <button class="music-chip music-artist" type="button" data-artist="EXO">EXO</button>
-            <button class="music-chip music-artist" type="button" data-artist="TWICE">TWICE</button>
-            <button class="music-chip music-artist" type="button" data-artist="Stray Kids">Stray Kids</button>
-            <button class="music-chip music-artist" type="button" data-artist="SEVENTEEN">SEVENTEEN</button>
-            <button class="music-chip music-artist" type="button" data-artist="NCT">NCT</button>
-            <button class="music-chip music-artist" type="button" data-artist="ATEEZ">ATEEZ</button>
-            <button class="music-chip music-artist" type="button" data-artist="NewJeans">NewJeans</button>
-            <button class="music-chip music-artist" type="button" data-artist="IVE">IVE</button>
-            <button class="music-chip music-artist" type="button" data-artist="LE SSERAFIM">LE SSERAFIM</button>
-            <button class="music-chip music-artist" type="button" data-artist="aespa">aespa</button>
-            <button class="music-chip music-artist" type="button" data-artist="ITZY">ITZY</button>
-            <button class="music-chip music-artist" type="button" data-artist="TXT">TXT</button>
-            <button class="music-chip music-artist" type="button" data-artist="ENHYPEN">ENHYPEN</button>
-            <button class="music-chip music-artist" type="button" data-artist="Burna Boy">Burna Boy</button>
-            <button class="music-chip music-artist" type="button" data-artist="Wizkid">Wizkid</button>
-            <button class="music-chip music-artist" type="button" data-artist="Davido">Davido</button>
-            <button class="music-chip music-artist" type="button" data-artist="Rema">Rema</button>
-            <button class="music-chip music-artist" type="button" data-artist="Asake">Asake</button>
-            <button class="music-chip music-artist" type="button" data-artist="Tems">Tems</button>
-            <button class="music-chip music-artist" type="button" data-artist="Ayra Starr">Ayra Starr</button>
-            <button class="music-chip music-artist" type="button" data-artist="Omah Lay">Omah Lay</button>
-            <button class="music-chip music-artist" type="button" data-artist="Popcaan">Popcaan</button>
-            <button class="music-chip music-artist" type="button" data-artist="Skillibeng">Skillibeng</button>
-            <button class="music-chip music-artist" type="button" data-artist="Koffee">Koffee</button>
-            <button class="music-chip music-artist" type="button" data-artist="Chronixx">Chronixx</button>
-            <button class="music-chip music-artist" type="button" data-artist="Martin Garrix">Martin Garrix</button>
-            <button class="music-chip music-artist" type="button" data-artist="David Guetta">David Guetta</button>
-</div>
+            <button class="music-chip music-artist" type="button" data-artist="Moneybagg Yo">Moneybagg Yo</button>
+            <button class="music-chip music-artist" type="button" data-artist="G Herbo">G Herbo</button>
+            <button class="music-chip music-artist" type="button" data-artist="Fredo Bang">Fredo Bang</button>
+            <button class="music-chip music-artist" type="button" data-artist="Sleepy Hallow">Sleepy Hallow</button>
+            <button class="music-chip music-artist" type="button" data-artist="Ken Carson">Ken Carson</button>
+        </div>
         <div class="music-scroll" id="musicScroll">
             <div class="music-wrap" id="musicWrap">
                 <div class="music-list" id="musicList"></div>
