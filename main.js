@@ -133,15 +133,15 @@ function _muUI(){const t=_muCur,pc=_muEl("musicPCover"),pt=_muEl("musicPTitle"),
 if(t){pc.src=t.cover||"";pc.style.visibility=t.cover?"":"hidden";pt.textContent=t.title;pa.textContent=t.artist}else{pc.removeAttribute("src"),pc.style.visibility="hidden";pt.textContent="Nothing playing";pa.textContent="pick a song"}
 if(pi)pi.setAttribute("d",a&&!a.paused?"M6 5h4v14H6zM14 5h4v14h-4z":"M8 5v14l11-7z");
 _muEl("musicList")?.querySelectorAll(".music-row").forEach(r=>r.classList.toggle("playing",!!(t&&+r.dataset.i===_muIdx)))}
-function _muPlay(i){const t=_muList[i];if(!t||(!t.stream&&!t.yt))return;_muIdx=i;_muCur=t;_muUI();
-const a=_muAudio||(_muAudio=new Audio());t._mirs=[...(t.mirs||[])];
-const go=(u,mime)=>{t.stream=u;if(mime)t._mime=mime;
+function _muPlay(i){const t=_muList[i];if(!t||(!t.stream&&!t.yt))return;
+const a=_muAudio||(_muAudio=new Audio());
+const go=(u,mime)=>{_muIdx=i;_muCur=t;_muUI();t._mirs=[...(t.mirs||[])];t.stream=u;if(mime)t._mime=mime;
 if(t.yt&&!t._perr){t._perr=1;a.addEventListener("error",()=>{if(_muCur===t)_muYtStream(t.id,1).then(s2=>{if(s2&&s2.u&&_muCur===t){t.stream="";go(s2.u,s2.mime)}})},{once:true})}
 else{a.addEventListener("error",()=>{if(_muCur!==t||t.stream!==u)return;if(t.yt){try{showToast("can't play this song","",2200)}catch(e){}return}const m=(t._mirs||[]).shift();if(m)go(m,t._mime);else{try{showToast("can't play this song","",2200)}catch(e){}}},{once:true})}
 if(u.indexOf("/~/")>=0){_muDl(u,t._mime).then(b=>{if(b&&_muCur===t){if(a._muBlob)try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=b;a.src=b;a.play().catch(()=>{});_muUI()}})}
 else{if(a._muBlob){try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=null}a.src=u;a.play().catch(()=>{})}
 _muUI()};
-if(t.stream)go(t.stream,t._mime);else _muYtStream(t.id).then(s=>{if(s&&s.u&&_muCur===t)go(s.u,s.mime)})}
+if(t.stream)go(t.stream,t._mime);else _muYtStream(t.id).then(s=>{if(_muList[i]!==t)return;if(s&&s.u)go(s.u,s.mime);else{try{showToast("can't play this song","",2200)}catch(e){}}})}
 function _muNext(d){if(!_muList.length)return;const n=_muList.length;_muPlay(((_muIdx<0?0:_muIdx)+d+n)%n)}
 function _muToggle(){const a=_muAudio;if(!a||!a.src)return;a.paused?a.play().catch(()=>{}):a.pause();_muUI()}
 function _muInit(){if(_muInitDone)return;_muInitDone=!0;
