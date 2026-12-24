@@ -81,7 +81,7 @@ const _muEl=id=>document.getElementById(id);
 const _muFmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const _muPlays=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":""+n;
 const _muCover=t=>{const a=t.artwork||{},u=a["480x480"]||a["150x150"]||Object.values(a)[0];if(u)return imgProxy(u);const c=t.cover_art_sizes;return c?imgProxy("https://cn3.mainnet.audiusindex.org/content/"+c+"/480x480.jpg"):""};
-const _muMap=t=>{const u=t.user||{};return{id:String(t.id||t.track_id||""),title:t.title||"untitled",artist:u.name||u.handle||"unknown",dur:+t.duration||0,plays:+t.play_count||0,cover:_muCover(t),stream:t.stream&&t.stream.url||""}};
+const _muMap=t=>{const u=t.user||{};return{id:String(t.id||t.track_id||""),title:t.title||"untitled",artist:u.name||u.handle||"unknown",dur:+t.duration||0,plays:+t.play_count||0,cover:_muCover(t),stream:t.stream&&t.stream.url||"",mirs:(t.stream&&t.stream.url&&t.stream.mirrors||[]).map(m=>{try{return m+t.stream.url.slice(t.stream.url.indexOf("/",8))}catch(e){return""}}).filter(Boolean)}};
 const _muLikes=()=>{try{return JSON.parse(localStorage.getItem("phx_music_likes")||"[]")}catch(e){return[]}};
 const _muSaveLikes=l=>{try{localStorage.setItem("phx_music_likes",JSON.stringify(l.slice(0,300)))}catch(e){}};
 const _muLiked=id=>_muLikes().some(t=>t.id===id);
@@ -134,9 +134,10 @@ if(t){pc.src=t.cover||"";pc.style.visibility=t.cover?"":"hidden";pt.textContent=
 if(pi)pi.setAttribute("d",a&&!a.paused?"M6 5h4v14H6zM14 5h4v14h-4z":"M8 5v14l11-7z");
 _muEl("musicList")?.querySelectorAll(".music-row").forEach(r=>r.classList.toggle("playing",!!(t&&+r.dataset.i===_muIdx)))}
 function _muPlay(i){const t=_muList[i];if(!t||(!t.stream&&!t.yt))return;_muIdx=i;_muCur=t;_muUI();
-const a=_muAudio||(_muAudio=new Audio());
+const a=_muAudio||(_muAudio=new Audio());t._mirs=[...(t.mirs||[])];
 const go=(u,mime)=>{t.stream=u;if(mime)t._mime=mime;
 if(t.yt&&!t._perr){t._perr=1;a.addEventListener("error",()=>{if(_muCur===t)_muYtStream(t.id,1).then(s2=>{if(s2&&s2.u&&_muCur===t){t.stream="";go(s2.u,s2.mime)}})},{once:true})}
+else{a.addEventListener("error",()=>{if(_muCur!==t||t.stream!==u)return;if(t.yt){try{showToast("can't play this song","",2200)}catch(e){}return}const m=(t._mirs||[]).shift();if(m)go(m,t._mime);else{try{showToast("can't play this song","",2200)}catch(e){}}},{once:true})}
 if(u.indexOf("/~/")>=0){_muDl(u,t._mime).then(b=>{if(b&&_muCur===t){if(a._muBlob)try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=b;a.src=b;a.play().catch(()=>{});_muUI()}})}
 else{if(a._muBlob){try{URL.revokeObjectURL(a._muBlob)}catch(e){}a._muBlob=null}a.src=u;a.play().catch(()=>{})}
 _muUI()};
