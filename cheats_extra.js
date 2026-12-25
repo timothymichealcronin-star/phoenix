@@ -11,14 +11,16 @@
     const attempts = [];
     try { if (typeof sjEncode === "function") attempts.push(sjEncode(url)); } catch (e) {}
     attempts.push(url);
-    let lastErr = null;
+    let firstBad = null;
     for (const u of attempts) {
       try {
         const r = await fetch(u, Object.assign({}, opts, { headers: headers }));
-        return r;
-      } catch (e) { lastErr = e; }
+        if (r.ok) return r;
+        if (!firstBad) firstBad = r;
+      } catch (e) { if (!firstBad) firstBad = e; }
     }
-    throw lastErr || new Error("network error");
+    if (firstBad && firstBad.text) return firstBad;
+    throw firstBad || new Error("network error");
   }
   async function xfJson(url, opts) {
     const r = await xf(url, opts);
@@ -131,6 +133,7 @@
       async lookup(code) {
         const f = encodeURIComponent(JSON.stringify({ gameCode: String(code).trim(), isInProgress: true, isDeleted: false }));
         const r = await getJson("https://quizlet.com/webapi/3.2/game-instances?filters=" + f + "&perPage=500");
+        if (!r.json && /captcha/i.test(r.text || "")) throw new Error("Quizlet is blocking automated lookups right now (captcha). Try again later or use a different game.");
         const models = r.json && r.json.responses && r.json.responses[0] && r.json.responses[0].models;
         const inst = models && models.gameInstance && models.gameInstance[0];
         const setId = inst && inst.itemId;
@@ -246,16 +249,34 @@
 .cheats-screen .ch-v-keys{display:none}
 .cheats-screen[data-view="keys"] .ch-v-keys{display:flex}
 .cheats-screen[data-view="keys"] .ch-v-list,.cheats-screen[data-view="keys"] .ch-v-setup,.cheats-screen[data-view="keys"] .ch-v-live,.cheats-screen[data-view="keys"] #chNote{display:none}
-.xch-input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font-size:15px;outline:none}
-.xch-input:focus{border-color:var(--accent,#7c6cff)}
-.xch-btn{padding:11px 18px;border:none;border-radius:12px;background:var(--accent,#7c6cff);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
-.xch-btn:disabled{opacity:.5;cursor:default}
-.xch-back{background:none;border:none;color:var(--text-2,rgba(255,255,255,.6));cursor:pointer;font-size:13px;padding:4px 0}
-.xch-ans{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.xch-ans li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45}
-.xch-ans .xq{color:var(--text-2,rgba(255,255,255,.65));font-size:12px;margin-bottom:3px}
-.xch-ans .xa{color:var(--text-1,#fff);font-weight:600}
-.xch-ans .xnote{color:var(--text-2,rgba(255,255,255,.55));font-style:italic}
+.xch-card{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;border:1px solid var(--line-1,rgba(255,255,255,.09));background:var(--fill-1,rgba(255,255,255,.045));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.xch-top{display:flex;align-items:center;gap:12px}
+.xch-ico{width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(124,108,255,.22),rgba(255,110,199,.14));border:1px solid rgba(255,255,255,.1);color:#cfc4ff}
+.xch-ico svg{width:22px;height:22px}
+.xch-titles{flex:1;min-width:0}
+.xch-game{font-size:16px;font-weight:700;color:var(--text-1,#fff);letter-spacing:.2px}
+.xch-sub{font-size:12px;color:var(--text-2,rgba(255,255,255,.55));margin-top:2px;line-height:1.4}
+.xch-back{flex:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text-2,rgba(255,255,255,.7));border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.xch-back:hover{background:rgba(255,255,255,.12);color:#fff}
+.xch-row{display:flex;gap:9px}
+.xch-input{flex:1;min-width:0;padding:13px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);color:var(--text-1,#fff);font-size:15px;font-weight:500;outline:none;transition:border-color .15s,box-shadow .15s}
+.xch-input::placeholder{color:var(--text-2,rgba(255,255,255,.38));font-weight:400}
+.xch-input:focus{border-color:rgba(167,139,250,.65);box-shadow:0 0 0 3px rgba(167,139,250,.15)}
+.xch-btn{flex:none;padding:0 20px;border:none;border-radius:13px;background:linear-gradient(135deg,#7c6cff,#b06cff);color:#fff;font-weight:700;font-size:14px;letter-spacing:.2px;cursor:pointer;box-shadow:0 4px 18px rgba(140,100,255,.35);transition:transform .12s,box-shadow .15s,filter .15s}
+.xch-btn:hover{filter:brightness(1.1)}
+.xch-btn:active{transform:scale(.97)}
+.xch-btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.xch-msg{margin:0;padding:11px 14px;border-radius:11px;border:1px solid var(--line-1,rgba(255,255,255,.08));background:var(--fill-1,rgba(255,255,255,.04));color:var(--text-2,rgba(255,255,255,.6));font-size:12.5px;line-height:1.5}
+.xch-msg.err{color:#ff9d9d;border-color:rgba(255,92,92,.3);background:rgba(255,92,92,.08)}
+.xch-ans{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;counter-reset:xq}
+.xch-ans li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 14px 12px 46px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.02));transition:border-color .15s,transform .15s}
+.xch-ans li:hover{border-color:rgba(167,139,250,.35);transform:translateX(2px)}
+.xch-ans li::before{counter-increment:xq;content:counter(xq);position:absolute;left:13px;top:12px;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;background:linear-gradient(135deg,#7c6cff,#b06cff);color:#fff;box-shadow:0 2px 10px rgba(140,100,255,.4)}
+.xch-ans .xq{color:var(--text-2,rgba(255,255,255,.62));font-size:12.5px;line-height:1.5;margin-bottom:4px}
+.xch-ans .xa{color:var(--text-1,#fff);font-size:14px;font-weight:650;line-height:1.45;word-break:break-word}
+.xch-ans .xa b,.xch-ans .xa strong{color:#b9a8ff;font-weight:750}
+.xch-ans .xnote{color:var(--text-2,rgba(255,255,255,.5));font-size:12px;font-style:italic}
+.xch-count{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#b9a8ff;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);padding:4px 10px;border-radius:999px}
 `;
     (document.head || document.documentElement).appendChild(st);
   }
@@ -294,11 +315,17 @@
     view.className = "ch-view ch-v-keys";
     view.id = "xchView";
     view.innerHTML =
-      '<div class="ch-intro"><button type="button" class="xch-back" id="xchBack">&larr; All cheats</button>' +
-      '<h2 class="ch-title" id="xchTitle"></h2><p class="ch-lead" id="xchLead"></p></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="xch-input" id="xchInput" placeholder="" autocomplete="off" style="flex:1;min-width:140px"><button class="xch-btn" id="xchGo" type="button">Get answers</button></div>' +
-      '<p class="ch-msg" id="xchMsg"></p>' +
-      '<ol class="xch-ans" id="xchOut"></ol>';
+      '<div class="xch-card">' +
+      '<div class="xch-top">' +
+      '<div class="xch-ico" id="xchIco"></div>' +
+      '<div class="xch-titles"><div class="xch-game" id="xchTitle"></div><div class="xch-sub" id="xchLead"></div></div>' +
+      '<span class="xch-count" id="xchCount" hidden></span>' +
+      '<button type="button" class="xch-back" id="xchBack">Back</button>' +
+      '</div>' +
+      '<div class="xch-row"><input class="xch-input" id="xchInput" placeholder="" autocomplete="off" spellcheck="false"><button class="xch-btn" id="xchGo" type="button">Get answers</button></div>' +
+      '<p class="xch-msg" id="xchMsg"></p>' +
+      '<ol class="xch-ans" id="xchOut"></ol>' +
+      '</div>';
     wrap.appendChild(view);
     document.getElementById("xchBack").addEventListener("click", () => { screen.dataset.view = "list"; });
     document.getElementById("xchGo").addEventListener("click", runLookup);
@@ -317,13 +344,16 @@
     if (!g) return;
     curGame = key;
     const screen = document.getElementById("cheatsScreen");
+    document.getElementById("xchIco").innerHTML = ICONS[key] || "";
     document.getElementById("xchTitle").textContent = g.title + " answers";
     document.getElementById("xchLead").textContent = g.hint;
     const inp = document.getElementById("xchInput");
     inp.placeholder = key === "baamboozle" ? "e.g. 4175309 or the full link" : key === "quizlet" ? "6-digit code" : "game code / PIN";
     inp.value = "";
+    const cnt = document.getElementById("xchCount");
+    cnt.hidden = true; cnt.textContent = "";
     document.getElementById("xchMsg").textContent = "";
-    document.getElementById("xchMsg").className = "ch-msg";
+    document.getElementById("xchMsg").className = "xch-msg";
     document.getElementById("xchOut").innerHTML = "";
     screen.dataset.view = "keys";
     setTimeout(() => inp.focus(), 60);
@@ -337,22 +367,25 @@
     const msg = document.getElementById("xchMsg");
     const out = document.getElementById("xchOut");
     const btn = document.getElementById("xchGo");
-    if (!code) { msg.textContent = "Enter the code first."; msg.className = "ch-msg show err"; return; }
+    if (!code) { msg.textContent = "Enter the code first."; msg.className = "xch-msg err"; return; }
     btn.disabled = true;
     msg.textContent = "Loading…";
-    msg.className = "ch-msg show";
+    msg.className = "xch-msg";
     out.innerHTML = "";
+    const cnt = document.getElementById("xchCount");
+    cnt.hidden = true;
     try {
       const res = await g.lookup(code);
       const qs = res.questions || [];
       if (!qs.length) throw new Error("No questions found.");
-      msg.textContent = res.title + " — " + qs.length + " questions loaded. Keep this open while you play.";
-      msg.className = "ch-msg show";
+      msg.textContent = "";
+      cnt.hidden = false;
+      cnt.textContent = qs.length + " answers";
       qs.forEach((q, i) => {
         const li = document.createElement("li");
         const qd = document.createElement("div");
         qd.className = "xq";
-        qd.textContent = (i + 1) + ". " + (q.q || "(see answer)");
+        qd.textContent = q.q || "Question " + (i + 1);
         const ad = document.createElement("div");
         ad.className = "xa";
         if (q.answers && q.answers.length) ad.textContent = q.answers.join("  ·  ");
@@ -363,7 +396,7 @@
       });
     } catch (e) {
       msg.textContent = (e && e.message) || "Something went wrong.";
-      msg.className = "ch-msg show err";
+      msg.className = "xch-msg err";
     }
     btn.disabled = false;
   }
